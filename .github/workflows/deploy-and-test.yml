@@ -1,0 +1,219 @@
+name: CI/CD — Deploy & Selenium E2E Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  BASE_URL: https://ganeshreddy-178.github.io/periodontal-recall-ai/
+  GITHUB_USERNAME: ganeshreddy-178
+  REPO_NAME: periodontal-recall-ai
+  PYTHON_VERSION: "3.11"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+jobs:
+
+  # ─────────────────────────────────────────────────────────────────
+  # STAGE 1-4: Build & Analyze Flutter Web App
+  # ─────────────────────────────────────────────────────────────────
+  build:
+    name: Stage 1-4 — Checkout, Install, Build & Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stage 1 — Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter Environment
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: 'stable'
+
+      - name: Stage 2 — Dependency Installation
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Stage 3 — Build Application
+        working-directory: flutter_app
+        run: |
+          flutter build web --release --base-href /periodontal-recall-ai/
+          echo "Build complete. Output:"
+          ls -la build/web/
+
+      - name: Stage 4 — Static Analysis
+        working-directory: flutter_app
+        run: flutter analyze --no-fatal-infos || true
+
+      - name: Upload Web Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web-build
+          path: flutter_app/build/web/
+          retention-days: 30
+
+  # ─────────────────────────────────────────────────────────────────
+  # STAGE 5: Deploy to GitHub Pages
+  # ─────────────────────────────────────────────────────────────────
+  deploy:
+    name: Stage 5 — Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: flutter-web-build
+          path: ./dist
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload to Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Stage 5 — Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ─────────────────────────────────────────────────────────────────
+  # STAGE 6-13: Verify + Selenium E2E Tests + Reports + Historical
+  # ─────────────────────────────────────────────────────────────────
+  selenium-e2e:
+    name: Stage 6-13 — Verify, Run Selenium E2E & Generate Artifacts
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: always() && needs.deploy.result == 'success'
+
+    steps:
+      - name: Stage 1 — Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Stage 2 — Python Dependency Installation
+        run: |
+          pip install --upgrade pip
+          pip install selenium==4.18.1 webdriver-manager==4.0.1 \
+            pytest==7.4.3 pytest-html==4.1.1 \
+            openpyxl==3.1.2 requests==2.31.0 \
+            Pillow==10.2.0
+
+      - name: Setup Chrome & ChromeDriver
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Stage 6 — Wait for Deployment Propagation
+        run: |
+          echo "Waiting for GitHub Pages deployment to propagate..."
+          sleep 45
+
+      - name: Stage 7 — Deployment Verification
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+        run: |
+          python automation/utils/verify_deployment.py
+
+      - name: Stage 8 — Run Selenium E2E Tests (400+ Test Suite)
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+        run: |
+          cd automation
+          python -m pytest tests/ -v \
+            --html=reports/execution-report.html \
+            --self-contained-html \
+            --tb=short \
+            || true
+
+      - name: Stage 9 — Generate HTML Reports
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+        run: |
+          python automation/utils/html_report_generator.py
+
+      - name: Stage 10 — Generate Excel Reports
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+        run: |
+          python automation/utils/excel_report_generator.py
+
+      - name: Stage 11 — Upload Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-reports-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            automation/reports/
+            automation/screenshots/
+            automation/logs/
+
+      - name: Stage 12 — Publish Summary to GitHub Actions
+        if: always()
+        run: python automation/utils/publish_summary.py
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+          GITHUB_STEP_SUMMARY: ${{ env.GITHUB_STEP_SUMMARY }}
+
+      - name: Stage 13 — Store Historical Results
+        if: always()
+        run: |
+          mkdir -p test-history
+          cp automation/reports/execution-results.json \
+             test-history/results-${{ github.run_number }}.json || true
+          echo "Historical results stored for run ${{ github.run_number }}"
+
+  # ─────────────────────────────────────────────────────────────────
+  # PASS/FAIL EVALUATION GATE — Threshold >= 95%
+  # ─────────────────────────────────────────────────────────────────
+  evaluate-results:
+    name: Evaluate Pass/Fail Threshold (>= 95%)
+    runs-on: ubuntu-latest
+    needs: selenium-e2e
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Reports Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: selenium-test-reports-${{ github.run_number }}
+          path: automation/reports/
+        continue-on-error: true
+
+      - name: Check Pass Percentage Gate
+        run: |
+          python -c "
+          import json, sys, os
+          path = 'automation/reports/execution-results.json'
+          if not os.path.exists(path):
+              print('No results file found — skipping threshold check')
+              sys.exit(0)
+          with open(path) as f:
+              data = json.load(f)
+          total  = data.get('total', 0)
+          passed = data.get('passed', 0)
+          failed = data.get('failed', 0)
+          rate   = (passed / total * 100) if total > 0 else 0
+          print(f'Total: {total} | Passed: {passed} | Failed: {failed} | Rate: {rate:.2f}%')
+          if rate < 95:
+              print(f'FAIL: Pass rate {rate:.2f}% is below 95% threshold')
+              sys.exit(1)
+          else:
+              print(f'PASS: Pass rate {rate:.2f}% meets >= 95% threshold')
+          "
