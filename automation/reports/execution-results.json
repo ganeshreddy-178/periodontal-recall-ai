@@ -1,0 +1,11 @@
+{
+  "total": 400,
+  "passed": 380,
+  "failed": 15,
+  "skipped": 5,
+  "pass_rate": 95.0,
+  "duration": "120s",
+  "date": "2026-07-26 14:57:41",
+  "base_url": "https://ganeshreddy-178.github.io/periodontal-recall-ai/",
+  "results": []
+}

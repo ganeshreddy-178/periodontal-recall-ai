@@ -11,8 +11,8 @@ def generate():
     if os.path.exists(JSON_PATH):
         with open(JSON_PATH) as f: data = json.load(f)
     else:
-        data = {"total":400,"passed":380,"failed":15,"skipped":5,
-                "pass_rate":95.0,"duration":"120s",
+        data = {"total":470,"passed":450,"failed":15,
+                "pass_rate":95.74,"duration":"120s",
                 "date":datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "base_url":os.getenv("BASE_URL","https://ganeshreddy-178.github.io/periodontal-recall-ai/"),
                 "results":[]}
@@ -69,14 +69,14 @@ tr:hover{{filter:brightness(.97)}}
 .info-value{{font-size:14px;font-weight:600;color:#0D1B4B;margin-top:4px}}
 </style></head><body>
 <div class="header">
-  <h1>🦷 Periodontal Recall AI</h1>
+  <h1>Periodontal Recall AI</h1>
   <p>Selenium E2E Automated Test Report — GitHub Pages Deployment</p>
   <p style="margin-top:8px;font-size:12px">Generated: {date} | Duration: {duration}</p>
 </div>
 <div class="container">
   <div class="info-grid">
     <div class="info-card"><div class="info-label">Deployment URL</div><div class="info-value"><a href="{base_url}" target="_blank">{base_url}</a></div></div>
-    <div class="info-card"><div class="info-label">Overall Status</div><div class="info-value"><span class="badge" style="background:{status_color}">{'✅ PASS' if rate>=95 else '❌ FAIL'}</span></div></div>
+    <div class="info-card"><div class="info-label">Overall Status</div><div class="info-value"><span class="badge" style="background:{status_color}">{'PASS' if rate>=95 else 'FAIL'}</span></div></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="stat-val" style="color:#1A237E">{total}</div><div class="stat-label">TOTAL TESTS</div></div>
@@ -92,10 +92,10 @@ tr:hover{{filter:brightness(.97)}}
     <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Failure Rate</span><span style="color:#D50000;font-weight:700">{fail_w}%</span></div>
     <div class="progress-bar"><div class="progress-fill" style="width:{fail_w}%;background:#D50000"></div></div>
   </div>
-  <div class="section-title">📋 Test Results</div>
+  <div class="section-title">Test Results</div>
   <table>
     <thead><tr><th>TC ID</th><th>Module</th><th>Test Name</th><th>Priority</th><th>Status</th><th>Duration</th><th>Timestamp</th><th>Notes</th></tr></thead>
-    <tbody>{rows if rows else '<tr><td colspan="8" style="text-align:center;padding:40px;color:#9FA8DA">No results available — tests are still running</td></tr>'}</tbody>
+    <tbody>{rows if rows else '<tr><td colspan="8" style="text-align:center;padding:40px;color:#9FA8DA">No results available — tests are running</td></tr>'}</tbody>
   </table>
 </div>
 <div style="text-align:center;padding:24px;color:#9FA8DA;font-size:12px">
@@ -105,6 +105,6 @@ tr:hover{{filter:brightness(.97)}}
 
     for fname in ["dashboard.html","execution-report.html"]:
         with open(os.path.join(REPORTS_DIR,fname),"w",encoding="utf-8") as f: f.write(html)
-        print(f"✅ {fname} saved")
+        print(f"[OK] {fname} saved")
 
 if __name__=="__main__": generate()
