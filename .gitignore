@@ -1,13 +1,16 @@
 # ── Python / Backend ──────────────────────────────────────────────────
 backend/venv/
 backend/__pycache__/
-backend/app/__pycache__/
 backend/app/**/__pycache__/
-backend/*.pyc
+backend/**/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
 backend/.env
 backend/uploads/
 backend/ai_module/models_saved/*.h5
 backend/ai_module/data/
+*.egg-info/
 
 # ── Flutter ────────────────────────────────────────────────────────────
 flutter_app/build/
@@ -23,19 +26,31 @@ flutter_app/ios/
 flutter_app/linux/
 flutter_app/macos/
 
-# ── Database secrets ──────────────────────────────────────────────────
-*.sql.bak
-
-# ── Logs & temp ───────────────────────────────────────────────────────
+# ── Logs & temp ────────────────────────────────────────────────────────
 *.log
-*.txt
+*.tmp
+*.bak
 *.pyc
-__pycache__/
 .DS_Store
 Thumbs.db
-*.tmp
 
-# ── IDE ───────────────────────────────────────────────────────────────
-.vscode/
+# ── IDE ────────────────────────────────────────────────────────────────
 .idea/
 *.iml
+.vscode/
+*.suo
+*.user
+
+# ── Test artifacts ─────────────────────────────────────────────────────
+automation/logs/
+automation/screenshots/
+automation/reports/execution-results.json
+automation/reports/*.html
+tests/reports/
+test_reports/
+
+# ── Secrets ────────────────────────────────────────────────────────────
+backend/.env
+.env
+*.pem
+*.key
