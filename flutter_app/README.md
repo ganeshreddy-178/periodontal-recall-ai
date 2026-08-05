@@ -1,17 +1,48 @@
-# periodontal_recall_ai
+# 📱 Frontend — Flutter Mobile & Web Application
 
-A new Flutter project.
+**Technology:** Flutter 3.44, Dart, Provider, Material 3
 
-## Getting Started
+## What This Folder Contains
+Cross-platform frontend app for Android, Web (Chrome), and Windows Desktop.
 
-This project is a starting point for a Flutter application.
+## Folder Structure
+```
+flutter_app/
+├── lib/
+│   ├── screens/          ← 14 App Screens
+│   │   ├── splash_screen.dart
+│   │   ├── login_screen.dart
+│   │   ├── register_screen.dart
+│   │   ├── forgot_password_screen.dart
+│   │   ├── home_screen.dart
+│   │   ├── dashboard_screen.dart
+│   │   ├── patients_screen.dart
+│   │   ├── patient_form_screen.dart
+│   │   ├── image_upload_screen.dart
+│   │   ├── results_screen.dart
+│   │   ├── history_screen.dart
+│   │   ├── profile_screen.dart
+│   │   ├── admin_screen.dart
+│   │   └── settings_screen.dart
+│   ├── providers/        ← State management
+│   ├── models/           ← Data models
+│   ├── services/         ← API service layer
+│   ├── theme/            ← Material 3 design theme
+│   └── widgets/          ← Reusable components
+├── android/              ← Android build files
+├── web/                  ← Web build files
+└── pubspec.yaml          ← Flutter dependencies
+```
 
-A few resources to get you started if this is your first Flutter project:
+## How to Run
+```bash
+flutter pub get
+flutter run -d chrome     # Web
+flutter run -d android    # Android
+flutter build apk --release  # Build APK
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## APK Location
+```
+build/app/outputs/flutter-apk/app-release.apk
+```
