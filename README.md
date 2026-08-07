@@ -1,7 +1,11 @@
 # Periodontal Recall AI
 ### AI-Powered Smart Dental Risk Prediction & Personalized Recall Recommendation System
 
-> Final-Year B.Tech Project | AI + Web + Mobile
+> Final-Year B.Tech Project | AI + Web + Mobile | Saveetha Engineering College
+
+[![CI Tests](https://github.com/ganeshreddy-178/periodontal-recall-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ganeshreddy-178/periodontal-recall-ai/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://ganeshreddy-178.github.io/periodontal-recall-ai/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -10,13 +14,17 @@
 Periodontal Recall AI is a full-stack dental health platform that combines computer vision and clinical rule-based scoring to assist dentists in diagnosing periodontal disease and planning patient recall schedules.
 
 **What it does:**
-
-- **Classifies periodontal disease severity** from dental images using a VGG16 CNN (transfer learning) with CLAHE preprocessing
-- **Scores clinical risk** from 10 demographic and clinical parameters using a weighted rule-based engine
-- **Fuses both signals** via a multimodal engine (60% CNN + 40% clinical) to produce a final diagnosis
-- **Generates personalized recall intervals** with tailored clinical recommendations
-- **Provides a Flutter mobile app** for dentists to register patients, run AI assessments, and track recall reminders
-- **Includes an admin panel** for user management and system-wide statistics
+- Classifies periodontal disease severity from dental images using a VGG16 CNN (transfer learning) with CLAHE preprocessing
+- Scores clinical risk from 10 demographic and clinical parameters using a weighted rule-based engine
+- Fuses both signals via a multimodal engine (60% CNN + 40% clinical) to produce a final diagnosis
+- Generates personalized recall intervals with tailored clinical recommendations
+- Provides a Flutter mobile/web app for dentists to register patients, run AI assessments, and track recall reminders
+- Includes an admin panel for user management and system-wide statistics
+- Role-Based Access Control (Admin / Dentist / Staff)
+- OTP-based Forgot Password via Gmail SMTP
+- 400+ Selenium automated E2E test cases
+- 300 Appium mobile test cases
+- CI/CD pipeline via GitHub Actions
 
 ---
 
@@ -25,10 +33,12 @@ Periodontal Recall AI is a full-stack dental health platform that combines compu
 | Layer        | Technology                                              |
 |--------------|---------------------------------------------------------|
 | Backend      | Python 3.11, Flask 3.0, Flask-JWT-Extended, Flask-Migrate |
-| Database     | MySQL 8 + SQLAlchemy ORM (PostgreSQL-compatible)        |
+| Database     | MySQL 8 + SQLAlchemy ORM                               |
 | AI / ML      | TensorFlow / Keras (VGG16), OpenCV, NumPy, Scikit-Learn |
-| Mobile App   | Flutter 3.3+, Provider, Material 3, fl_chart            |
-| Deployment   | Docker, Docker Compose, Render / Railway                |
+| Mobile/Web   | Flutter 3.3+, Provider, Material 3, fl_chart            |
+| Testing      | Selenium (400+ tests), Appium (300 tests), pytest (19 tests) |
+| CI/CD        | GitHub Actions — auto test + deploy to GitHub Pages     |
+| Deployment   | Docker, Docker Compose, GitHub Pages (web)              |
 
 ---
 
@@ -36,76 +46,126 @@ Periodontal Recall AI is a full-stack dental health platform that combines compu
 
 ```
 periodontal-recall-ai/
-├── backend/
+│
+├── frontend/                          ← Flutter App (Web + Android + Windows)
+│   ├── lib/
+│   │   ├── screens/                   # 14 app screens
+│   │   │   ├── splash_screen.dart
+│   │   │   ├── login_screen.dart
+│   │   │   ├── register_screen.dart
+│   │   │   ├── forgot_password_screen.dart
+│   │   │   ├── home_screen.dart
+│   │   │   ├── dashboard_screen.dart
+│   │   │   ├── patients_screen.dart
+│   │   │   ├── patient_form_screen.dart
+│   │   │   ├── image_upload_screen.dart
+│   │   │   ├── results_screen.dart
+│   │   │   ├── history_screen.dart
+│   │   │   ├── profile_screen.dart
+│   │   │   ├── settings_screen.dart
+│   │   │   └── admin_screen.dart
+│   │   ├── providers/                 # State management (Provider)
+│   │   ├── models/                    # Dart data models
+│   │   ├── services/                  # API service layer
+│   │   ├── widgets/                   # Reusable UI components
+│   │   ├── theme/                     # Material 3 theme + Poppins font
+│   │   └── utils/                     # constants.dart (API URLs)
+│   ├── android/                       # Android build config
+│   ├── web/                           # Flutter web build
+│   ├── windows/                       # Windows desktop build
+│   └── pubspec.yaml
+│
+├── backend/                           ← Flask REST API
 │   ├── app/
-│   │   ├── api/                  # REST API blueprints
-│   │   │   ├── auth.py           # Register, login, profile, change password
-│   │   │   ├── forgot_password.py # OTP-based password reset (3-step)
-│   │   │   ├── patients.py       # Patient CRUD
-│   │   │   ├── predict.py        # AI prediction endpoint
-│   │   │   ├── history.py        # Prediction & reminder history
-│   │   │   ├── dashboard.py      # Stats + monthly trends
-│   │   │   ├── admin.py          # User management (admin only)
-│   │   │   └── health.py         # Health check
-│   │   ├── models/               # SQLAlchemy ORM models
-│   │   │   ├── user.py
-│   │   │   ├── patient.py
-│   │   │   ├── prediction.py
-│   │   │   ├── reminder.py
-│   │   │   ├── model_ver.py
-│   │   │   └── audit.py
+│   │   ├── api/                       # REST API blueprints
+│   │   │   ├── auth.py                # Register, login, JWT, profile
+│   │   │   ├── forgot_password.py     # OTP-based password reset
+│   │   │   ├── patients.py            # Patient CRUD
+│   │   │   ├── predict.py             # AI prediction endpoint
+│   │   │   ├── history.py             # Prediction & reminder history
+│   │   │   ├── dashboard.py           # Stats + monthly trends
+│   │   │   ├── admin.py               # User management (admin only)
+│   │   │   └── health.py              # Health check
+│   │   ├── models/                    # SQLAlchemy ORM models
 │   │   ├── services/
-│   │   │   └── ai_service.py     # CNN inference + clinical scoring + fusion + recall
+│   │   │   └── ai_service.py          # CNN + clinical scoring + fusion
 │   │   └── utils/
-│   │       ├── responses.py      # Standardised JSON helpers
-│   │       ├── validators.py     # Email, password, image-type validation
-│   │       ├── rbac.py           # Role-based access control decorator
-│   │       ├── audit.py          # Audit log helper
-│   │       ├── otp.py            # OTP generation, storage, email sending
-│   │       └── image_utils.py    # Image utilities
-│   ├── ai_module/                # Standalone CNN training pipeline
-│   │   ├── data_loader.py
-│   │   ├── augmentation.py
+│   │       ├── rbac.py                # Role-based access control
+│   │       ├── otp.py                 # OTP generation + Gmail SMTP
+│   │       ├── activity_log.py        # Live GitHub activity logger
+│   │       └── ...
+│   ├── ai_module/                     # CNN training pipeline
 │   │   ├── train.py
 │   │   ├── evaluate.py
-│   │   └── predict.py
-│   ├── tests/                    # Pytest test suite
-│   ├── migrations/               # Flask-Migrate Alembic scripts
-│   ├── uploads/                  # Uploaded dental images (runtime)
-│   ├── Dockerfile
+│   │   ├── predict.py
+│   │   └── data_loader.py
+│   ├── tests/                         # pytest unit tests (19 tests, all passing)
+│   ├── docker/                        # Docker + Docker Compose
+│   ├── scripts/                       # Helper .bat scripts (Windows)
+│   │   ├── start_backend.bat
+│   │   ├── run_flutter_android.bat
+│   │   ├── run_flutter_windows.bat
+│   │   ├── build_apk.bat
+│   │   └── setup_database.bat
+│   ├── .env.example
 │   ├── requirements.txt
+│   ├── Dockerfile
 │   └── run.py
-├── frontend/
-│   └── lib/
-│       ├── screens/              # 14 app screens
-│       ├── providers/            # Provider state management
-│       ├── models/               # Dart data models
-│       ├── services/             # API service layer (http)
-│       ├── widgets/              # Reusable UI components
-│       ├── theme/                # Material 3 theme
-│       └── utils/                # Constants, helpers
-├── database/
-│   └── schema.sql                # Complete MySQL schema + seed data
-├── docker/
-│   └── docker-compose.yml        # MySQL 8 + Flask + Redis
-├── docs/
-│   ├── api_documentation.md
-│   └── deployment_guide.md
-└── README.md
+│
+├── database/                          ← MySQL Schema
+│   └── schema.sql                     # Complete DB schema + seed data
+│
+├── test_reports/                      ← All Test Evidence
+│   ├── Periodontal_Recall_AI_Complete_Test_Report.xlsx   ← MAIN REPORT
+│   ├── automation/                    # Selenium E2E Framework (400+ tests)
+│   │   ├── tests/                     # 14 test files
+│   │   │   ├── test_01_authentication.py   (40 test cases)
+│   │   │   ├── test_02_authorization.py    (40 test cases)
+│   │   │   ├── test_03_navigation.py       (30 test cases)
+│   │   │   ├── test_04_ui_validation.py    (50 test cases)
+│   │   │   ├── test_05_forms.py            (50 test cases)
+│   │   │   ├── test_06_crud_operations.py  (50 test cases)
+│   │   │   ├── test_07_input_validation.py (40 test cases)
+│   │   │   ├── test_08_error_handling.py   (20 test cases)
+│   │   │   ├── test_09_session_management.py (20 test cases)
+│   │   │   ├── test_10_file_upload.py      (20 test cases)
+│   │   │   ├── test_11_accessibility.py    (20 test cases)
+│   │   │   ├── test_12_responsive_design.py (20 test cases)
+│   │   │   ├── test_13_performance_smoke.py (20 test cases)
+│   │   │   └── test_14_regression.py       (50 test cases)
+│   │   ├── pages/                     # Page Object Model
+│   │   ├── utils/                     # Excel + HTML report generators
+│   │   └── reports/                   # Generated test reports
+│   │       ├── Automation_Test_Report.xlsx
+│   │       ├── Failed_Test_Cases.xlsx
+│   │       ├── Passed_Test_Cases.xlsx
+│   │       ├── Summary_Report.xlsx
+│   │       ├── execution-report.html
+│   │       └── dashboard.html
+│   ├── appium_tests/                  # Appium Mobile Framework (300 tests)
+│   │   ├── test_01_splash_login.py
+│   │   ├── test_02_auth.py
+│   │   ├── test_03_dashboard.py
+│   │   ├── test_04_patients.py
+│   │   ├── test_05_prediction.py
+│   │   ├── test_06_profile_admin.py
+│   │   └── test_07_performance_security.py
+│   └── docs/                          # CI/CD + Deployment Guides
+│       ├── CICD_EXECUTION_GUIDE.md
+│       ├── LOCAL_EXECUTION_GUIDE.md
+│       ├── TROUBLESHOOTING_GUIDE.md
+│       ├── api_documentation.md
+│       └── deployment_guide.md
+│
+└── github/                            ← GitHub Profile & CI/CD
+    └── README.md                      # GitHub profile README
 ```
+
+> Note: `.github/workflows/` (GitHub Actions CI/CD) lives at the root as required by GitHub.
 
 ---
 
 ## Quick Start
-
-### Prerequisites
-
-- Python 3.11+
-- MySQL 8 (or use Docker)
-- Flutter 3.3+ and Dart SDK
-- Node.js (optional, for tooling)
-
----
 
 ### 1. Database Setup
 
@@ -113,184 +173,104 @@ periodontal-recall-ai/
 mysql -u root -p < database/schema.sql
 ```
 
-This creates the `periodontal_recall_ai` database with all tables and seeds the default model version record.
-
----
-
 ### 2. Backend
 
 ```bash
 cd backend
-cp .env.example .env
-```
-
-Edit `.env` with your credentials:
-
-```env
-FLASK_ENV=development
-SECRET_KEY=your-secret-key
-JWT_SECRET_KEY=your-jwt-secret
-
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=periodontal_recall_ai
-
-MODEL_PATH=ai_module/models_saved/periodontal_cnn_model.h5
-UPLOAD_FOLDER=uploads
-```
-
-Install dependencies and run:
-
-```bash
 pip install -r requirements.txt
+# Copy .env.example to .env and fill in credentials
 python run.py
 ```
 
 API runs at: `http://localhost:5000`
 
-> **Railway / Render deployment:** Set the `DATABASE_URL` or `MYSQL_URL` environment variable — the config auto-detects and switches database drivers.
-
----
-
-### 3. AI Model Training
-
-```bash
-cd backend/ai_module
-python train.py --dataset /path/to/dataset --epochs 50
-```
-
-Expected dataset structure:
-
-```
-dataset/
-  train/
-    healthy/
-    mild/
-    moderate/
-    severe/
-  val/
-    ...
-  test/
-    ...
-```
-
-The trained model is saved to `ai_module/models_saved/periodontal_cnn_model.h5`.
-
-> **Without a trained model:** The backend runs in *dummy mode*, returning deterministic pseudo-predictions based on the image filename hash. All other features work normally.
-
----
-
-### 4. Flutter App
+### 3. Flutter App (Web)
 
 ```bash
 cd frontend
 flutter pub get
-flutter run
+flutter run -d chrome
 ```
 
-Update `lib/utils/constants.dart` with your backend IP/URL:
-
-```dart
-// Android on same WiFi
-return 'http://192.168.x.x:5000/api';
-
-// Web / emulator
-return 'http://localhost:5000/api';
-```
-
-Build a release APK:
+### 4. Flutter App (Android)
 
 ```bash
+cd frontend
+flutter pub get
+flutter run -d android
+```
+
+Update `frontend/lib/utils/constants.dart` with your WiFi IP for Android.
+
+### 5. Build Release APK
+
+```bash
+cd frontend
 flutter build apk --release
-# Output: build/app/outputs/flutter-apk/app-release.apk
+# APK: frontend/build/app/outputs/flutter-apk/app-release.apk
+```
+
+### 6. Run pytest Unit Tests
+
+```bash
+cd backend
+pytest tests/ -v
+# 19 tests, all passing ✅
+```
+
+### 7. Run Selenium E2E Tests
+
+```bash
+cd test_reports/automation
+pip install -r requirements.txt
+pytest tests/ -v --html=reports/execution-report.html
 ```
 
 ---
 
 ## API Reference
 
-All protected endpoints require the `Authorization: Bearer <access_token>` header.
+All protected endpoints require `Authorization: Bearer <access_token>`.
 
 ### Authentication
 
-| Method | Endpoint                      | Auth | Description                        |
-|--------|-------------------------------|------|------------------------------------|
-| POST   | `/api/auth/register`          | —    | Register new user                  |
-| POST   | `/api/auth/login`             | —    | Login, returns JWT pair            |
-| POST   | `/api/auth/refresh`           | JWT (refresh) | Get new access token      |
-| GET    | `/api/auth/me`                | JWT  | Get current user profile           |
-| PUT    | `/api/auth/me`                | JWT  | Update profile                     |
-| POST   | `/api/auth/change-password`   | JWT  | Change password                    |
-
-### Forgot Password (3-step OTP flow)
-
-| Method | Endpoint                      | Auth | Description                        |
-|--------|-------------------------------|------|------------------------------------|
-| POST   | `/api/auth/request-otp`       | —    | Send OTP to email                  |
-| POST   | `/api/auth/verify-otp`        | —    | Verify OTP, get reset token        |
-| POST   | `/api/auth/reset-password`    | —    | Set new password with reset token  |
+| Method | Endpoint                      | Description                        |
+|--------|-------------------------------|------------------------------------|
+| POST   | `/api/auth/register`          | Register new user                  |
+| POST   | `/api/auth/login`             | Login, returns JWT pair            |
+| GET    | `/api/auth/me`                | Get current user profile           |
+| PUT    | `/api/auth/me`                | Update profile                     |
+| POST   | `/api/auth/change-password`   | Change password                    |
+| POST   | `/api/auth/request-otp`       | Send OTP to email                  |
+| POST   | `/api/auth/verify-otp`        | Verify OTP                         |
+| POST   | `/api/auth/reset-password`    | Reset password with OTP token      |
 
 ### Patients
 
-| Method | Endpoint                      | Auth | Description                        |
-|--------|-------------------------------|------|------------------------------------|
-| GET    | `/api/patients/`              | JWT  | List all patients (paginated)      |
-| POST   | `/api/patients/`              | JWT  | Create patient                     |
-| GET    | `/api/patients/<id>`          | JWT  | Get patient detail                 |
-| PUT    | `/api/patients/<id>`          | JWT  | Update patient                     |
-| DELETE | `/api/patients/<id>`          | JWT  | Soft-delete patient                |
-| GET    | `/api/patients/<id>/history`  | JWT  | Patient prediction history         |
+| Method | Endpoint                      | Description                        |
+|--------|-------------------------------|------------------------------------|
+| GET    | `/api/patients/`              | List all patients (paginated)      |
+| POST   | `/api/patients/`              | Create patient                     |
+| GET    | `/api/patients/<id>`          | Get patient detail                 |
+| PUT    | `/api/patients/<id>`          | Update patient                     |
+| DELETE | `/api/patients/<id>`          | Soft-delete patient                |
 
 ### AI Prediction
 
-| Method | Endpoint                      | Auth | Description                                         |
-|--------|-------------------------------|------|-----------------------------------------------------|
-| POST   | `/api/predict/`               | JWT  | Run AI assessment (`multipart/form-data`)           |
-| GET    | `/api/predict/<id>`           | JWT  | Get single prediction result                        |
+| Method | Endpoint      | Description                              |
+|--------|---------------|------------------------------------------|
+| POST   | `/api/predict/` | Run AI assessment (multipart/form-data) |
+| GET    | `/api/predict/<id>` | Get single prediction result        |
 
-**Prediction request fields** (`multipart/form-data`):
+### Dashboard & Admin
 
-| Field                | Type    | Required | Notes                |
-|----------------------|---------|----------|----------------------|
-| `patient_id`         | int     | Yes      |                      |
-| `plaque_index`       | float   | Yes      | 0–3 scale            |
-| `bleeding_on_probing`| float   | Yes      | Percentage 0–100     |
-| `pocket_depth`       | float   | Yes      | mm average           |
-| `attachment_loss`    | float   | Yes      | mm average           |
-| `oral_hygiene_score` | float   | Yes      | 0–10 scale           |
-| `image`              | file    | No       | JPG / JPEG / PNG     |
-
-### History
-
-| Method | Endpoint                            | Auth | Description                            |
-|--------|-------------------------------------|------|----------------------------------------|
-| GET    | `/api/history/predictions`          | JWT  | List predictions (filterable, paged)   |
-| GET    | `/api/history/reminders`            | JWT  | List recall reminders (filterable)     |
-| PUT    | `/api/history/reminders/<id>`       | JWT  | Update reminder status / notes         |
-
-### Dashboard
-
-| Method | Endpoint                      | Auth | Description                             |
-|--------|-------------------------------|------|-----------------------------------------|
-| GET    | `/api/dashboard/`             | JWT  | Overview stats + recent items           |
-| GET    | `/api/dashboard/trends`       | JWT  | Monthly prediction counts (12 months)   |
-
-### Admin *(role: admin only)*
-
-| Method | Endpoint                         | Auth        | Description              |
-|--------|----------------------------------|-------------|--------------------------|
-| GET    | `/api/admin/users`               | JWT + admin | List all users           |
-| GET    | `/api/admin/stats`               | JWT + admin | System-wide statistics   |
-| PUT    | `/api/admin/users/<id>/role`     | JWT + admin | Change user role         |
-| DELETE | `/api/admin/users/<id>`          | JWT + admin | Soft-deactivate user     |
-
-### Health
-
-| Method | Endpoint          | Auth | Description |
-|--------|-------------------|------|-------------|
-| GET    | `/api/health/`    | —    | Health check |
+| Method | Endpoint                         | Description                      |
+|--------|----------------------------------|----------------------------------|
+| GET    | `/api/dashboard/`                | Overview stats + recent items    |
+| GET    | `/api/dashboard/trends`          | Monthly trend data               |
+| GET    | `/api/admin/users`               | List all users (admin only)      |
+| PUT    | `/api/admin/users/<id>/role`     | Change user role (admin only)    |
+| DELETE | `/api/admin/users/<id>`          | Deactivate user (admin only)     |
 
 ---
 
@@ -301,172 +281,55 @@ All protected endpoints require the `Authorization: Bearer <access_token>` heade
 | Property      | Detail                                              |
 |---------------|-----------------------------------------------------|
 | Architecture  | VGG16 (ImageNet weights) + custom classification head |
-| Input size    | 224 × 224 RGB                                       |
-| Output        | Softmax over 4 classes                              |
+| Input         | 224 × 224 RGB                                       |
 | Classes       | Healthy · Mild · Moderate · Severe Periodontitis    |
-| Preprocessing | Resize → CLAHE (LAB L-channel) → Fast NL Denoise → Normalize [0,1] |
-
-### Clinical Risk Scoring (Rule-Based, 0–100 pts)
-
-| Parameter              | Max Points |
-|------------------------|------------|
-| Age                    | 10 pts     |
-| Plaque Index (0–3)     | 15 pts     |
-| Bleeding on Probing (%) | 15 pts    |
-| Pocket Depth (mm avg)  | 15 pts     |
-| Attachment Loss (mm avg)| 15 pts    |
-| Oral Hygiene Score (inverted) | 10 pts |
-| Smoking Status         | 10 pts     |
-| Diabetes Status        | 8 pts      |
-| Family History         | 5 pts      |
-| Previous Periodontal Tx| 7 pts      |
-| **Total**              | **110 pts (capped at 100)** |
-
-Risk levels: Low < 30 · Moderate 30–64 · High ≥ 65
+| Preprocessing | Resize → CLAHE → Fast NL Denoise → Normalize [0,1] |
 
 ### Multimodal Fusion
 
 ```
-Final Score = CNN Severity Index × 0.60 + Clinical Severity Index × 0.40
+Final Score = CNN Score × 0.60 + Clinical Score × 0.40
 ```
-
-If no image is provided, the system falls back to clinical-only scoring. The final risk level is escalated to *high* if the clinical engine independently scores high, regardless of CNN result.
 
 ### Recall Rules
 
-| Final Severity | Recall Interval | Action Summary                                         |
-|----------------|-----------------|--------------------------------------------------------|
-| Healthy        | 6–12 months     | Maintain routine hygiene; standard recall              |
-| Mild           | 6 months        | Professional cleaning; improve home care               |
-| Moderate       | 3–6 months      | Scaling & root planing; address systemic risk factors  |
-| Severe         | 1–3 months      | Immediate specialist referral; surgical evaluation     |
-
-A `recall_reminders` record is automatically created after each prediction.
+| Severity | Recall Interval | Action                                        |
+|----------|-----------------|-----------------------------------------------|
+| Healthy  | 6–12 months     | Maintain routine hygiene                      |
+| Mild     | 6 months        | Professional cleaning; improve home care      |
+| Moderate | 3–6 months      | Scaling & root planing; address risk factors  |
+| Severe   | 1–3 months      | Immediate specialist referral                 |
 
 ---
 
-## Flutter App Screens
+## Test Summary
 
-| Screen               | Description                                              |
-|----------------------|----------------------------------------------------------|
-| `SplashScreen`       | Launch / brand screen with auth routing                  |
-| `LoginScreen`        | Email + password login                                   |
-| `RegisterScreen`     | New account creation                                     |
-| `ForgotPasswordScreen` | 3-step OTP-based password reset                        |
-| `HomeScreen`         | App shell with bottom navigation                         |
-| `DashboardScreen`    | Stats cards + risk distribution chart + recent activity  |
-| `PatientsScreen`     | Searchable patient list                                  |
-| `PatientFormScreen`  | Add / edit patient with clinical fields                  |
-| `ImageUploadScreen`  | Camera / gallery image picker before assessment          |
-| `ResultsScreen`      | Full AI diagnosis display with recall recommendation     |
-| `HistoryScreen`      | Paginated prediction and reminder history                |
-| `ProfileScreen`      | User profile + password change                           |
-| `SettingsScreen`     | App preferences                                          |
-| `AdminScreen`        | User list + system stats (admin role only)               |
+| Test Type     | Framework  | Test Cases | Status         |
+|---------------|------------|------------|----------------|
+| Unit Tests    | pytest     | 19         | ✅ All Passing  |
+| E2E Web       | Selenium   | 400+       | ✅ Generated    |
+| Mobile        | Appium     | 300        | ✅ Generated    |
+| **Total**     |            | **719+**   |                |
 
-**State management:** Provider with four providers — `AuthProvider`, `PatientProvider`, `PredictionProvider`, `DashboardProvider`.
+### Selenium Test Breakdown
 
-**Key packages:**
-
-| Package                 | Purpose                    |
-|-------------------------|----------------------------|
-| `provider ^6.1.2`       | State management           |
-| `http ^1.2.1`           | REST API calls             |
-| `flutter_secure_storage`| JWT token persistence      |
-| `image_picker ^1.1.2`   | Camera / gallery access    |
-| `fl_chart ^0.67.0`      | Risk distribution charts   |
-| `google_fonts ^6.2.1`   | Typography                 |
-| `intl ^0.19.0`          | Date formatting            |
-
----
-
-## Database Schema
-
-Six tables — all InnoDB, `utf8mb4`:
-
-| Table             | Purpose                                           |
-|-------------------|---------------------------------------------------|
-| `users`           | Dentist / staff / admin accounts                  |
-| `patients`        | Patient demographics + risk factor flags          |
-| `predictions`     | Full AI assessment results (clinical + CNN + fused) |
-| `recall_reminders`| Scheduled recall dates with status tracking       |
-| `model_versions`  | Trained model registry with accuracy metadata     |
-| `audit_logs`      | JSON-detail audit trail for all user actions      |
-
----
-
-## Docker Deployment
-
-```bash
-cd docker
-docker-compose up --build
-```
-
-Three services:
-
-| Service    | Image          | Port | Notes                           |
-|------------|----------------|------|---------------------------------|
-| `db`       | mysql:8.0      | 3306 | Health-checked; schema auto-imported |
-| `backend`  | (built)        | 5000 | Waits for db health check       |
-| `redis`    | redis:7-alpine | 6379 | Optional — rate limiting / async |
-
-Model files and uploads are persisted via named Docker volumes.
-
----
-
-## Deploy to Render / Railway
-
-### Render
-
-1. Push repo to GitHub
-2. Connect repo at [render.com](https://render.com)
-3. `render.yaml` auto-configures the web service and managed database
-4. Set `SECRET_KEY`, `JWT_SECRET_KEY`, and `DATABASE_URL` in the Render dashboard
-
-### Railway
-
-1. Create a new project and add a MySQL plugin
-2. Set `MYSQL_URL` — the config layer auto-detects it and builds the correct SQLAlchemy URI
-3. Deploy the `backend/` directory
-
----
-
-## Running Tests
-
-```bash
-cd backend
-pytest tests/ -v
-```
-
-Test modules:
-
-| File                  | Coverage area                          |
-|-----------------------|----------------------------------------|
-| `test_health.py`      | Health check endpoint                  |
-| `test_auth.py`        | Register, login, JWT flows             |
-| `test_patients.py`    | Patient CRUD                           |
-| `test_ai_service.py`  | Clinical scoring + fusion + recall     |
-
----
-
-## Environment Variables Reference
-
-| Variable              | Default                        | Description                          |
-|-----------------------|--------------------------------|--------------------------------------|
-| `FLASK_ENV`           | `development`                  | `development` / `production` / `testing` |
-| `SECRET_KEY`          | `dev-secret-key-...`           | Flask session secret                 |
-| `JWT_SECRET_KEY`      | `dev-jwt-secret-...`           | JWT signing key                      |
-| `DB_HOST`             | `localhost`                    | MySQL host                           |
-| `DB_PORT`             | `3306`                         | MySQL port                           |
-| `DB_USER`             | `root`                         | MySQL user                           |
-| `DB_PASSWORD`         | —                              | MySQL password                       |
-| `DB_NAME`             | `periodontal_recall_ai`        | Database name                        |
-| `DATABASE_URL`        | —                              | Railway/Render PostgreSQL URL (overrides above) |
-| `MYSQL_URL`           | —                              | Railway MySQL URL (overrides DB_* vars) |
-| `MODEL_PATH`          | `ai_module/models_saved/...h5` | Path to trained Keras model          |
-| `UPLOAD_FOLDER`       | `uploads`                      | Image upload directory               |
-| `MAX_CONTENT_LENGTH`  | `16777216`                     | Max upload size (bytes, default 16 MB) |
-| `REDIS_URL`           | `redis://localhost:6379/0`     | Redis URL (optional)                 |
+| Module               | Cases |
+|----------------------|-------|
+| Authentication       | 40    |
+| Authorization        | 40    |
+| Navigation           | 30    |
+| UI Validation        | 50    |
+| Forms                | 50    |
+| CRUD Operations      | 50    |
+| Input Validation     | 40    |
+| Error Handling       | 20    |
+| Session Management   | 20    |
+| File Upload          | 20    |
+| Accessibility        | 20    |
+| Responsive Design    | 20    |
+| Performance Smoke    | 20    |
+| Regression           | 50    |
+| **Total**            | **470** |
 
 ---
 
@@ -476,7 +339,60 @@ Test modules:
 |-----------|---------------------------------------------------------------|
 | `dentist` | Manage own patients, run predictions, view own history        |
 | `staff`   | Same as dentist                                               |
-| `admin`   | All of the above + list all users, change roles, deactivate accounts, system stats |
+| `admin`   | All above + list all users, change roles, deactivate accounts |
+
+---
+
+## CI/CD Pipeline
+
+GitHub Actions workflows at `.github/workflows/`:
+
+| Workflow              | Trigger        | What it does                                    |
+|-----------------------|----------------|-------------------------------------------------|
+| `ci.yml`              | Every push     | Runs 19 pytest tests — all green ✅              |
+| `deploy-and-test.yml` | Every push     | Build Flutter web → Deploy GitHub Pages → Run Selenium |
+
+Live deployment: [https://ganeshreddy-178.github.io/periodontal-recall-ai/](https://ganeshreddy-178.github.io/periodontal-recall-ai/)
+
+---
+
+## Docker
+
+```bash
+cd backend/docker
+docker-compose up --build
+```
+
+| Service    | Image          | Port |
+|------------|----------------|------|
+| `db`       | mysql:8.0      | 3306 |
+| `backend`  | (built)        | 5000 |
+| `redis`    | redis:7-alpine | 6379 |
+
+---
+
+## Environment Variables
+
+| Variable        | Description                          |
+|-----------------|--------------------------------------|
+| `FLASK_ENV`     | `development` / `production`         |
+| `SECRET_KEY`    | Flask session secret                 |
+| `JWT_SECRET_KEY`| JWT signing key                      |
+| `DB_HOST`       | MySQL host (default: `localhost`)     |
+| `DB_PASSWORD`   | MySQL password                       |
+| `DB_NAME`       | Database name                        |
+| `MODEL_PATH`    | Path to trained Keras model (.h5)    |
+| `MAIL_USERNAME` | Gmail address for OTP emails         |
+| `MAIL_PASSWORD` | Gmail App Password                   |
+
+---
+
+## Developer
+
+**S. Ganesh Reddy**
+B.Tech CSE — Saveetha Engineering College
+BSc Data Science — IIT Madras (ongoing)
+GitHub: [@ganeshreddy-178](https://github.com/ganeshreddy-178)
 
 ---
 

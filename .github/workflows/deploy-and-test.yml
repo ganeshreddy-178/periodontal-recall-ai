@@ -34,29 +34,29 @@ jobs:
       - name: Setup Flutter Environment
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
           channel: 'stable'
+          cache: true
 
       - name: Stage 2 — Dependency Installation
-        working-directory: flutter_app
+        working-directory: frontend
         run: flutter pub get
 
       - name: Stage 3 — Build Application
-        working-directory: flutter_app
+        working-directory: frontend
         run: |
           flutter build web --release --base-href /periodontal-recall-ai/
           echo "Build complete. Output:"
           ls -la build/web/
 
       - name: Stage 4 — Static Analysis
-        working-directory: flutter_app
+        working-directory: frontend
         run: flutter analyze --no-fatal-infos || true
 
       - name: Upload Web Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: flutter-web-build
-          path: flutter_app/build/web/
+          path: frontend/build/web/
           retention-days: 30
 
   # ─────────────────────────────────────────────────────────────────
