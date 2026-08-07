@@ -302,6 +302,18 @@ Final Score = CNN Score × 0.60 + Clinical Score × 0.40
 
 ---
 
+## Test Reports
+
+| Report | Direct Link |
+|--------|-------------|
+| Selenium E2E Report (470 tests) | [Selenium_Test_Report.xlsx](test_reports/Selenium_Test_Report.xlsx) |
+| Appium Mobile Report (300 tests) | [Appium_Test_Report.xlsx](test_reports/Appium_Test_Report.xlsx) |
+| Complete Test Report | [Periodontal_Recall_AI_Complete_Test_Report.xlsx](test_reports/Periodontal_Recall_AI_Complete_Test_Report.xlsx) |
+| HTML Execution Report | [execution-report.html](automation/reports/execution-report.html) |
+| HTML Dashboard | [dashboard.html](automation/reports/dashboard.html) |
+
+---
+
 ## Test Summary
 
 | Test Type     | Framework  | Test Cases | Status         |

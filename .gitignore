@@ -45,9 +45,18 @@ Thumbs.db
 automation/logs/
 automation/screenshots/
 automation/reports/execution-results.json
-automation/reports/*.html
 tests/reports/
-test_reports/
+
+# Allow Excel and HTML reports to be tracked
+!test_reports/Selenium_Test_Report.xlsx
+!test_reports/Appium_Test_Report.xlsx
+!test_reports/Periodontal_Recall_AI_Complete_Test_Report.xlsx
+!automation/reports/execution-report.html
+!automation/reports/dashboard.html
+!automation/reports/Automation_Test_Report.xlsx
+!automation/reports/Failed_Test_Cases.xlsx
+!automation/reports/Passed_Test_Cases.xlsx
+!automation/reports/Summary_Report.xlsx
 
 # ── Secrets ────────────────────────────────────────────────────────────
 backend/.env
