@@ -7,7 +7,7 @@ Cross-platform frontend app for Android, Web (Chrome), and Windows Desktop.
 
 ## Folder Structure
 ```
-flutter_app/
+frontend/
 ├── lib/
 │   ├── screens/          ← 14 App Screens
 │   │   ├── splash_screen.dart

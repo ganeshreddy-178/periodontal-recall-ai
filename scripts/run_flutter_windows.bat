@@ -5,7 +5,7 @@ echo ============================================
 echo NOTE: Developer Mode must be ON in Windows Settings
 echo Go to: Settings - For developers - Developer Mode ON
 echo.
-cd flutter_app
+cd frontend
 flutter pub get
 flutter run -d windows
 pause

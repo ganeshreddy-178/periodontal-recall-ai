@@ -75,7 +75,7 @@ periodontal-recall-ai/
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   └── run.py
-├── flutter_app/
+├── frontend/
 │   └── lib/
 │       ├── screens/              # 14 app screens
 │       ├── providers/            # Provider state management
@@ -185,7 +185,7 @@ The trained model is saved to `ai_module/models_saved/periodontal_cnn_model.h5`.
 ### 4. Flutter App
 
 ```bash
-cd flutter_app
+cd frontend
 flutter pub get
 flutter run
 ```

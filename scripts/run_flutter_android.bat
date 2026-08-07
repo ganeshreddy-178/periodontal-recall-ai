@@ -2,7 +2,7 @@
 echo ============================================
 echo  Running Flutter App - Android
 echo ============================================
-cd flutter_app
+cd frontend
 flutter pub get
 flutter run -d android
 pause

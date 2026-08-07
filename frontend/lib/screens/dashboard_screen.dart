@@ -36,6 +36,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       key: const Key('dashboard_screen'),
       backgroundColor: AppTheme.surface,
+      body: dash.loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: () => context.read<DashboardProvider>().load(),

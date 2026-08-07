@@ -25,6 +25,7 @@ class ResultsScreen extends StatelessWidget {
     return Scaffold(
       key: const Key('results_screen'),
       backgroundColor: AppTheme.surface,
+      body: CustomScrollView(
         slivers: [
           // ── Hero header ──
           SliverAppBar(
