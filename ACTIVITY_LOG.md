@@ -4,6 +4,7 @@
 
 | Timestamp (IST) | Action | Details |
 |-----------------|--------|---------|
+| 2026-12-10 15:49:29 | AI Prediction Run | Severity: mild | Risk: low | Confidence: 68.0% |
 | 2026-12-10 15:49:13 | Patient Added | mkmlklk kmkmk — male, age 30 |
 | 2026-12-10 15:11:43 | New User Registered | Role: staff | Email: greddy73135@gmail.com |
 | 2026-12-10 15:08:46 | Patient Added | babai babai — male, age 30 |
