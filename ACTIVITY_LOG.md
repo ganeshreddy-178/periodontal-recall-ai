@@ -4,6 +4,7 @@
 
 | Timestamp (IST) | Action | Details |
 |-----------------|--------|---------|
+| 2026-12-10 15:08:46 | Patient Added | babai babai — male, age 30 |
 | 2026-12-10 13:23:54 | AI Prediction Run | Severity: severe | Risk: high | Confidence: 23.5% |
 | 2026-12-10 13:23:45 | Patient Added | John Doe — male, age 41 |
 | 2026-12-10 13:22:25 | New User Registered | Role: dentist | Email: testuser@pdd.dev |
