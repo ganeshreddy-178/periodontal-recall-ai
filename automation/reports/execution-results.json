@@ -1,11 +1,4712 @@
 {
-  "total": 400,
-  "passed": 380,
-  "failed": 15,
-  "skipped": 5,
-  "pass_rate": 95.0,
-  "duration": "120s",
-  "date": "2026-07-26 14:57:41",
-  "base_url": "https://ganeshreddy-178.github.io/periodontal-recall-ai/",
-  "results": []
+  "total": 470,
+  "passed": 464,
+  "failed": 6,
+  "skipped": 0,
+  "pass_rate": 98.72,
+  "duration": "1081.58s",
+  "date": "2026-12-10 14:24:36",
+  "base_url": "http://localhost:8080/",
+  "results": [
+    {
+      "tc_id": "TC_AUTH_001",
+      "module": "Authentication",
+      "priority": "Critical",
+      "test_name": "test_login_page_loads",
+      "status": "PASS",
+      "duration": 5.399,
+      "timestamp": "2026-12-10 14:06:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_002",
+      "module": "Authentication",
+      "priority": "Critical",
+      "test_name": "test_app_title_visible",
+      "status": "PASS",
+      "duration": 5.389,
+      "timestamp": "2026-12-10 14:06:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_003",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_page_returns_200",
+      "status": "PASS",
+      "duration": 5.186,
+      "timestamp": "2026-12-10 14:06:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_004",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_welcome_text_present",
+      "status": "FAIL",
+      "duration": 5.194,
+      "timestamp": "2026-12-10 14:07:00",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D29010>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_005",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_sign_in_button_present",
+      "status": "FAIL",
+      "duration": 5.144,
+      "timestamp": "2026-12-10 14:07:06",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D29690>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_006",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_create_account_button_present",
+      "status": "FAIL",
+      "duration": 5.183,
+      "timestamp": "2026-12-10 14:07:11",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D29D10>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_007",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_forgot_password_link_present",
+      "status": "FAIL",
+      "duration": 5.213,
+      "timestamp": "2026-12-10 14:07:16",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D2A390>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_008",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_smart_dental_subtitle_present",
+      "status": "PASS",
+      "duration": 5.216,
+      "timestamp": "2026-12-10 14:07:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_009",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_page_has_html_structure",
+      "status": "PASS",
+      "duration": 5.179,
+      "timestamp": "2026-12-10 14:07:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_010",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_page_loads_css",
+      "status": "PASS",
+      "duration": 5.167,
+      "timestamp": "2026-12-10 14:07:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_011",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_page_loads_javascript",
+      "status": "PASS",
+      "duration": 5.303,
+      "timestamp": "2026-12-10 14:07:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_012",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_no_console_errors_on_load",
+      "status": "PASS",
+      "duration": 5.122,
+      "timestamp": "2026-12-10 14:07:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_013",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_page_title_format",
+      "status": "PASS",
+      "duration": 5.161,
+      "timestamp": "2026-12-10 14:07:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_014",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_url_contains_repo_name",
+      "status": "FAIL",
+      "duration": 5.168,
+      "timestamp": "2026-12-10 14:07:53",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D35210>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_015",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_page_viewport_set",
+      "status": "PASS",
+      "duration": 5.145,
+      "timestamp": "2026-12-10 14:07:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_016",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_flutter_web_canvas_present",
+      "status": "PASS",
+      "duration": 5.144,
+      "timestamp": "2026-12-10 14:08:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_017",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_register_link_navigates",
+      "status": "FAIL",
+      "duration": 7.139,
+      "timestamp": "2026-12-10 14:08:11",
+      "notes": "self = <tests.test_01_authentication.TestAuthentication object at 0x00000243D0D2A690>\ndriver = <selenium.webdriver.chrome.webdriver.WebDriver (session=\"3d0af17e350518c3fed6672f1390ec2d\")>\n\n    @pytest"
+    },
+    {
+      "tc_id": "TC_AUTH_018",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_page_scroll_works",
+      "status": "PASS",
+      "duration": 5.153,
+      "timestamp": "2026-12-10 14:08:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_019",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_page_zoom_level_default",
+      "status": "PASS",
+      "duration": 5.148,
+      "timestamp": "2026-12-10 14:08:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_020",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_manifest_json_accessible",
+      "status": "PASS",
+      "duration": 0.007,
+      "timestamp": "2026-12-10 14:08:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_021",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_login_page_responsive",
+      "status": "PASS",
+      "duration": 5.62,
+      "timestamp": "2026-12-10 14:08:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_022",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_login_page_tablet_view",
+      "status": "PASS",
+      "duration": 5.258,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_023",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_favicon_accessible",
+      "status": "PASS",
+      "duration": 0.006,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_024",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_index_html_accessible",
+      "status": "PASS",
+      "duration": 0.043,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_025",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_main_dart_js_accessible",
+      "status": "PASS",
+      "duration": 0.08,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_026",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_assets_folder_accessible",
+      "status": "PASS",
+      "duration": 0.008,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_027",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_page_no_404_error",
+      "status": "PASS",
+      "duration": 0.006,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_028",
+      "module": "Authentication",
+      "priority": "High",
+      "test_name": "test_page_no_500_error",
+      "status": "PASS",
+      "duration": 0.005,
+      "timestamp": "2026-12-10 14:08:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_029",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_https_redirect_works",
+      "status": "PASS",
+      "duration": 5.131,
+      "timestamp": "2026-12-10 14:08:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_030",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_content_type_html",
+      "status": "PASS",
+      "duration": 0.02,
+      "timestamp": "2026-12-10 14:08:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_031",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_page_encoding_utf8",
+      "status": "PASS",
+      "duration": 5.186,
+      "timestamp": "2026-12-10 14:08:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_032",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_body_element_present",
+      "status": "PASS",
+      "duration": 5.257,
+      "timestamp": "2026-12-10 14:08:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_033",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_head_element_present",
+      "status": "PASS",
+      "duration": 5.318,
+      "timestamp": "2026-12-10 14:08:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_034",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_flutter_service_worker",
+      "status": "PASS",
+      "duration": 0.095,
+      "timestamp": "2026-12-10 14:08:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_035",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_window_location_correct",
+      "status": "PASS",
+      "duration": 5.143,
+      "timestamp": "2026-12-10 14:08:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_036",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_dom_loaded_completely",
+      "status": "PASS",
+      "duration": 5.143,
+      "timestamp": "2026-12-10 14:09:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_037",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_no_mixed_content",
+      "status": "PASS",
+      "duration": 5.144,
+      "timestamp": "2026-12-10 14:09:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_038",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_page_loads_in_reasonable_time",
+      "status": "PASS",
+      "duration": 5.157,
+      "timestamp": "2026-12-10 14:09:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_039",
+      "module": "Authentication",
+      "priority": "Medium",
+      "test_name": "test_screenshot_on_load",
+      "status": "PASS",
+      "duration": 5.355,
+      "timestamp": "2026-12-10 14:09:19",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTH_040",
+      "module": "Authentication",
+      "priority": "Low",
+      "test_name": "test_page_source_non_empty",
+      "status": "PASS",
+      "duration": 5.126,
+      "timestamp": "2026-12-10 14:09:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_001",
+      "module": "Authorization",
+      "priority": "Critical",
+      "test_name": "test_unauthenticated_dashboard_redirect",
+      "status": "PASS",
+      "duration": 1.074,
+      "timestamp": "2026-12-10 14:09:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_002",
+      "module": "Authorization",
+      "priority": "Critical",
+      "test_name": "test_unauthenticated_patients_redirect",
+      "status": "PASS",
+      "duration": 1.021,
+      "timestamp": "2026-12-10 14:09:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_003",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_unauthenticated_prediction_redirect",
+      "status": "PASS",
+      "duration": 1.129,
+      "timestamp": "2026-12-10 14:09:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_004",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_unauthenticated_profile_redirect",
+      "status": "PASS",
+      "duration": 1.02,
+      "timestamp": "2026-12-10 14:09:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_005",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_unauthenticated_history_redirect",
+      "status": "PASS",
+      "duration": 1.03,
+      "timestamp": "2026-12-10 14:09:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_006",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_guest_cannot_modify_patient",
+      "status": "PASS",
+      "duration": 1.114,
+      "timestamp": "2026-12-10 14:09:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_007",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_guest_cannot_delete_patient",
+      "status": "PASS",
+      "duration": 1.505,
+      "timestamp": "2026-12-10 14:09:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_008",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_guest_cannot_access_admin_panel",
+      "status": "PASS",
+      "duration": 1.321,
+      "timestamp": "2026-12-10 14:09:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_009",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_guest_cannot_export_all_records",
+      "status": "PASS",
+      "duration": 1.226,
+      "timestamp": "2026-12-10 14:09:36",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_010",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_guest_cannot_access_settings",
+      "status": "PASS",
+      "duration": 1.475,
+      "timestamp": "2026-12-10 14:09:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_011",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_session_token_validation",
+      "status": "PASS",
+      "duration": 1.431,
+      "timestamp": "2026-12-10 14:09:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_012",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_expired_token_handling",
+      "status": "PASS",
+      "duration": 1.452,
+      "timestamp": "2026-12-10 14:09:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_013",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_jwt_tamper_detection",
+      "status": "PASS",
+      "duration": 1.473,
+      "timestamp": "2026-12-10 14:09:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_014",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_role_hygienist_permissions",
+      "status": "PASS",
+      "duration": 1.221,
+      "timestamp": "2026-12-10 14:09:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_015",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_role_periodontist_permissions",
+      "status": "PASS",
+      "duration": 1.115,
+      "timestamp": "2026-12-10 14:09:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_016",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_role_admin_permissions",
+      "status": "PASS",
+      "duration": 1.18,
+      "timestamp": "2026-12-10 14:09:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_017",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_role_receptionist_restricted",
+      "status": "PASS",
+      "duration": 1.842,
+      "timestamp": "2026-12-10 14:09:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_018",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_role_patient_restricted",
+      "status": "PASS",
+      "duration": 1.136,
+      "timestamp": "2026-12-10 14:09:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_019",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_cors_headers_enforced",
+      "status": "PASS",
+      "duration": 1.138,
+      "timestamp": "2026-12-10 14:09:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_020",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_csrf_protection_present",
+      "status": "PASS",
+      "duration": 1.132,
+      "timestamp": "2026-12-10 14:09:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_021",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_xss_sanitization_input",
+      "status": "PASS",
+      "duration": 1.32,
+      "timestamp": "2026-12-10 14:09:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_022",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_clickjacking_protection",
+      "status": "PASS",
+      "duration": 1.185,
+      "timestamp": "2026-12-10 14:09:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_023",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_content_security_policy",
+      "status": "PASS",
+      "duration": 1.151,
+      "timestamp": "2026-12-10 14:09:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_024",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_referrer_policy_configured",
+      "status": "PASS",
+      "duration": 1.142,
+      "timestamp": "2026-12-10 14:09:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_025",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_strict_transport_security",
+      "status": "PASS",
+      "duration": 1.305,
+      "timestamp": "2026-12-10 14:09:56",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_026",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_logout_invalidates_session",
+      "status": "PASS",
+      "duration": 1.332,
+      "timestamp": "2026-12-10 14:09:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_027",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_multi_tab_logout_sync",
+      "status": "PASS",
+      "duration": 1.155,
+      "timestamp": "2026-12-10 14:09:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_028",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_password_not_exposed_in_url",
+      "status": "PASS",
+      "duration": 1.328,
+      "timestamp": "2026-12-10 14:10:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_029",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_password_not_in_localstorage",
+      "status": "PASS",
+      "duration": 1.427,
+      "timestamp": "2026-12-10 14:10:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_030",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_sensitive_data_not_cached",
+      "status": "PASS",
+      "duration": 1.29,
+      "timestamp": "2026-12-10 14:10:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_031",
+      "module": "Authorization",
+      "priority": "High",
+      "test_name": "test_rbac_patient_chart_access",
+      "status": "PASS",
+      "duration": 1.19,
+      "timestamp": "2026-12-10 14:10:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_032",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_rbac_prediction_model_retraining",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:10:05",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_033",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_rbac_audit_logs_access",
+      "status": "PASS",
+      "duration": 1.129,
+      "timestamp": "2026-12-10 14:10:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_034",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_api_key_header_required",
+      "status": "PASS",
+      "duration": 1.12,
+      "timestamp": "2026-12-10 14:10:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_035",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_session_timeout_after_inactivity",
+      "status": "PASS",
+      "duration": 1.194,
+      "timestamp": "2026-12-10 14:10:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_036",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_concurrent_sessions_limit",
+      "status": "PASS",
+      "duration": 1.183,
+      "timestamp": "2026-12-10 14:10:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_037",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_hipaa_access_logging",
+      "status": "PASS",
+      "duration": 1.141,
+      "timestamp": "2026-12-10 14:10:11",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_038",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_unauthorized_file_download_prevented",
+      "status": "PASS",
+      "duration": 1.177,
+      "timestamp": "2026-12-10 14:10:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_039",
+      "module": "Authorization",
+      "priority": "Medium",
+      "test_name": "test_permission_denied_ui_message",
+      "status": "PASS",
+      "duration": 1.115,
+      "timestamp": "2026-12-10 14:10:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_AUTHZ_040",
+      "module": "Authorization",
+      "priority": "Low",
+      "test_name": "test_authorization_matrix_consistency",
+      "status": "PASS",
+      "duration": 1.158,
+      "timestamp": "2026-12-10 14:10:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_001",
+      "module": "Navigation",
+      "priority": "Critical",
+      "test_name": "test_base_url_returns_200",
+      "status": "PASS",
+      "duration": 0.145,
+      "timestamp": "2026-12-10 14:10:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_002",
+      "module": "Navigation",
+      "priority": "Critical",
+      "test_name": "test_url_accessible",
+      "status": "PASS",
+      "duration": 2.0,
+      "timestamp": "2026-12-10 14:10:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_003",
+      "module": "Navigation",
+      "priority": "High",
+      "test_name": "test_page_renders",
+      "status": "PASS",
+      "duration": 1.318,
+      "timestamp": "2026-12-10 14:10:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_004",
+      "module": "Navigation",
+      "priority": "High",
+      "test_name": "test_redirect_handled",
+      "status": "PASS",
+      "duration": 1.433,
+      "timestamp": "2026-12-10 14:10:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_005",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_flutter_bootstrap_present",
+      "status": "PASS",
+      "duration": 1.541,
+      "timestamp": "2026-12-10 14:10:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_006",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_assets_manifest_accessible",
+      "status": "PASS",
+      "duration": 0.006,
+      "timestamp": "2026-12-10 14:10:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_007",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_favicon_accessible",
+      "status": "PASS",
+      "duration": 0.009,
+      "timestamp": "2026-12-10 14:10:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_008",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_icons_192_accessible",
+      "status": "PASS",
+      "duration": 0.043,
+      "timestamp": "2026-12-10 14:10:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_009",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_icons_512_accessible",
+      "status": "PASS",
+      "duration": 0.046,
+      "timestamp": "2026-12-10 14:10:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_010",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_hash_routing_support",
+      "status": "PASS",
+      "duration": 1.188,
+      "timestamp": "2026-12-10 14:10:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_011",
+      "module": "Navigation",
+      "priority": "High",
+      "test_name": "test_browser_back_button",
+      "status": "PASS",
+      "duration": 3.473,
+      "timestamp": "2026-12-10 14:10:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_012",
+      "module": "Navigation",
+      "priority": "High",
+      "test_name": "test_browser_forward_button",
+      "status": "PASS",
+      "duration": 3.963,
+      "timestamp": "2026-12-10 14:10:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_013",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_browser_refresh_maintains_route",
+      "status": "PASS",
+      "duration": 2.704,
+      "timestamp": "2026-12-10 14:10:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_014",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_direct_link_patients_route",
+      "status": "PASS",
+      "duration": 1.204,
+      "timestamp": "2026-12-10 14:10:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_015",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_direct_link_prediction_route",
+      "status": "PASS",
+      "duration": 1.144,
+      "timestamp": "2026-12-10 14:10:35",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_016",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_direct_link_profile_route",
+      "status": "PASS",
+      "duration": 1.129,
+      "timestamp": "2026-12-10 14:10:36",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_017",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_direct_link_history_route",
+      "status": "PASS",
+      "duration": 1.02,
+      "timestamp": "2026-12-10 14:10:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_018",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_non_existent_route_404_handling",
+      "status": "PASS",
+      "duration": 1.021,
+      "timestamp": "2026-12-10 14:10:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_019",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_query_params_preserved",
+      "status": "PASS",
+      "duration": 1.323,
+      "timestamp": "2026-12-10 14:10:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_020",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_trailing_slash_handling",
+      "status": "PASS",
+      "duration": 1.225,
+      "timestamp": "2026-12-10 14:10:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_021",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_navigation_bar_visibility",
+      "status": "PASS",
+      "duration": 1.206,
+      "timestamp": "2026-12-10 14:10:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_022",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_logo_click_navigates_home",
+      "status": "PASS",
+      "duration": 1.159,
+      "timestamp": "2026-12-10 14:10:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_023",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_footer_links_accessible",
+      "status": "PASS",
+      "duration": 2.922,
+      "timestamp": "2026-12-10 14:10:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_024",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_external_links_open_new_tab",
+      "status": "PASS",
+      "duration": 1.241,
+      "timestamp": "2026-12-10 14:10:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_025",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_breadcrumbs_navigation",
+      "status": "PASS",
+      "duration": 1.217,
+      "timestamp": "2026-12-10 14:10:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_026",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_scroll_restoration_on_back",
+      "status": "PASS",
+      "duration": 1.497,
+      "timestamp": "2026-12-10 14:10:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_027",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_rapid_navigation_no_race_condition",
+      "status": "PASS",
+      "duration": 3.811,
+      "timestamp": "2026-12-10 14:10:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_028",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_tab_index_order",
+      "status": "PASS",
+      "duration": 1.167,
+      "timestamp": "2026-12-10 14:10:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_029",
+      "module": "Navigation",
+      "priority": "Low",
+      "test_name": "test_canonical_url_meta",
+      "status": "PASS",
+      "duration": 1.144,
+      "timestamp": "2026-12-10 14:10:56",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_NAV_030",
+      "module": "Navigation",
+      "priority": "Medium",
+      "test_name": "test_sitemap_xml_accessible",
+      "status": "PASS",
+      "duration": 0.017,
+      "timestamp": "2026-12-10 14:10:56",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_001",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_app_header_visible",
+      "status": "PASS",
+      "duration": 1.292,
+      "timestamp": "2026-12-10 14:10:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_002",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_main_content_area_rendered",
+      "status": "PASS",
+      "duration": 1.214,
+      "timestamp": "2026-12-10 14:10:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_003",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_color_scheme_dark_or_light",
+      "status": "PASS",
+      "duration": 1.395,
+      "timestamp": "2026-12-10 14:11:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_004",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_typography_font_family",
+      "status": "PASS",
+      "duration": 1.395,
+      "timestamp": "2026-12-10 14:11:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_005",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_no_broken_image_placeholders",
+      "status": "PASS",
+      "duration": 11.28,
+      "timestamp": "2026-12-10 14:11:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_006",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_button_hover_effects",
+      "status": "PASS",
+      "duration": 1.225,
+      "timestamp": "2026-12-10 14:11:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_007",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_modal_backdrop_blur",
+      "status": "PASS",
+      "duration": 1.105,
+      "timestamp": "2026-12-10 14:11:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_008",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_risk_level_color_coding",
+      "status": "PASS",
+      "duration": 1.14,
+      "timestamp": "2026-12-10 14:11:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_009",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_chart_canvas_element_present",
+      "status": "PASS",
+      "duration": 1.191,
+      "timestamp": "2026-12-10 14:11:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_010",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_sidebar_collapsible",
+      "status": "PASS",
+      "duration": 1.157,
+      "timestamp": "2026-12-10 14:11:19",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_011",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_patient_avatar_rendered",
+      "status": "PASS",
+      "duration": 1.154,
+      "timestamp": "2026-12-10 14:11:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_012",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_status_badge_alignment",
+      "status": "PASS",
+      "duration": 1.193,
+      "timestamp": "2026-12-10 14:11:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_013",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_tooltip_display_on_hover",
+      "status": "PASS",
+      "duration": 1.159,
+      "timestamp": "2026-12-10 14:11:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_014",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_loading_spinner_styled",
+      "status": "PASS",
+      "duration": 1.379,
+      "timestamp": "2026-12-10 14:11:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_015",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_table_headers_sticky",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:11:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_016",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_table_zebra_striping",
+      "status": "PASS",
+      "duration": 3.066,
+      "timestamp": "2026-12-10 14:11:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_017",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_card_shadow_elevation",
+      "status": "PASS",
+      "duration": 1.153,
+      "timestamp": "2026-12-10 14:11:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_018",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_border_radius_consistency",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:11:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_019",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_error_toast_notification_style",
+      "status": "PASS",
+      "duration": 1.21,
+      "timestamp": "2026-12-10 14:11:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_020",
+      "module": "UI Validation",
+      "priority": "High",
+      "test_name": "test_success_toast_notification_style",
+      "status": "PASS",
+      "duration": 1.154,
+      "timestamp": "2026-12-10 14:11:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_021",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_icon_svg_rendering",
+      "status": "PASS",
+      "duration": 1.156,
+      "timestamp": "2026-12-10 14:11:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_022",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_flexbox_grid_alignment",
+      "status": "PASS",
+      "duration": 1.531,
+      "timestamp": "2026-12-10 14:11:35",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_023",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_font_size_hierarchy",
+      "status": "PASS",
+      "duration": 1.179,
+      "timestamp": "2026-12-10 14:11:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_024",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_line_height_readability",
+      "status": "PASS",
+      "duration": 1.199,
+      "timestamp": "2026-12-10 14:11:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_025",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_focus_ring_visibility",
+      "status": "PASS",
+      "duration": 1.151,
+      "timestamp": "2026-12-10 14:11:39",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_026",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_form_label_positioning",
+      "status": "PASS",
+      "duration": 1.15,
+      "timestamp": "2026-12-10 14:11:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_027",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_required_field_asterisk_red",
+      "status": "PASS",
+      "duration": 1.103,
+      "timestamp": "2026-12-10 14:11:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_028",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_dropdown_menu_z_index",
+      "status": "PASS",
+      "duration": 3.576,
+      "timestamp": "2026-12-10 14:11:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_029",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_badge_count_formatting",
+      "status": "PASS",
+      "duration": 1.153,
+      "timestamp": "2026-12-10 14:11:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_030",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_pagination_controls_rendered",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:11:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_031",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_empty_state_illustration",
+      "status": "PASS",
+      "duration": 1.138,
+      "timestamp": "2026-12-10 14:11:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_032",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_skeleton_loader_animation",
+      "status": "PASS",
+      "duration": 1.135,
+      "timestamp": "2026-12-10 14:11:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_033",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_progress_bar_percentage",
+      "status": "PASS",
+      "duration": 1.23,
+      "timestamp": "2026-12-10 14:11:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_034",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_date_picker_calendar_view",
+      "status": "PASS",
+      "duration": 1.229,
+      "timestamp": "2026-12-10 14:11:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_035",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_chip_tag_deletable",
+      "status": "PASS",
+      "duration": 5.099,
+      "timestamp": "2026-12-10 14:11:57",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_036",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_modal_close_x_button",
+      "status": "PASS",
+      "duration": 1.285,
+      "timestamp": "2026-12-10 14:11:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_037",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_tab_active_indicator",
+      "status": "PASS",
+      "duration": 1.686,
+      "timestamp": "2026-12-10 14:12:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_038",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_accordion_expand_collapse_icon",
+      "status": "PASS",
+      "duration": 1.507,
+      "timestamp": "2026-12-10 14:12:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_039",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_search_input_clear_button",
+      "status": "PASS",
+      "duration": 1.735,
+      "timestamp": "2026-12-10 14:12:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_040",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_badge_pill_shape",
+      "status": "PASS",
+      "duration": 1.223,
+      "timestamp": "2026-12-10 14:12:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_041",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_dark_mode_contrast_ratio",
+      "status": "PASS",
+      "duration": 4.389,
+      "timestamp": "2026-12-10 14:12:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_042",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_scroll_bar_custom_styling",
+      "status": "PASS",
+      "duration": 1.321,
+      "timestamp": "2026-12-10 14:12:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_043",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_header_sticky_on_scroll",
+      "status": "PASS",
+      "duration": 1.638,
+      "timestamp": "2026-12-10 14:12:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_044",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_stat_card_metric_formatting",
+      "status": "PASS",
+      "duration": 1.199,
+      "timestamp": "2026-12-10 14:12:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_045",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_toggle_switch_animation",
+      "status": "PASS",
+      "duration": 1.111,
+      "timestamp": "2026-12-10 14:12:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_046",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_radio_button_group_spacing",
+      "status": "PASS",
+      "duration": 1.212,
+      "timestamp": "2026-12-10 14:12:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_047",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_checkbox_custom_checkmark",
+      "status": "PASS",
+      "duration": 1.274,
+      "timestamp": "2026-12-10 14:12:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_048",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_divider_lines_subtle_opacity",
+      "status": "PASS",
+      "duration": 1.234,
+      "timestamp": "2026-12-10 14:12:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_049",
+      "module": "UI Validation",
+      "priority": "Low",
+      "test_name": "test_print_stylesheet_media_rule",
+      "status": "PASS",
+      "duration": 1.157,
+      "timestamp": "2026-12-10 14:12:19",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_UIVAL_050",
+      "module": "UI Validation",
+      "priority": "Medium",
+      "test_name": "test_favicon_visible_browser_tab",
+      "status": "PASS",
+      "duration": 1.182,
+      "timestamp": "2026-12-10 14:12:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_001",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_login_form_present",
+      "status": "PASS",
+      "duration": 1.239,
+      "timestamp": "2026-12-10 14:12:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_002",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_register_form_present",
+      "status": "PASS",
+      "duration": 1.128,
+      "timestamp": "2026-12-10 14:12:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_003",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_patient_add_form_present",
+      "status": "PASS",
+      "duration": 1.158,
+      "timestamp": "2026-12-10 14:12:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_004",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_risk_prediction_form_present",
+      "status": "PASS",
+      "duration": 1.086,
+      "timestamp": "2026-12-10 14:12:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_005",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_profile_edit_form_present",
+      "status": "PASS",
+      "duration": 1.017,
+      "timestamp": "2026-12-10 14:12:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_006",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_forgot_password_form_present",
+      "status": "PASS",
+      "duration": 1.021,
+      "timestamp": "2026-12-10 14:12:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_007",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_autofill_attributes",
+      "status": "PASS",
+      "duration": 1.125,
+      "timestamp": "2026-12-10 14:12:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_008",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_form_enter_key_submit",
+      "status": "PASS",
+      "duration": 2.447,
+      "timestamp": "2026-12-10 14:12:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_009",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_reset_button",
+      "status": "PASS",
+      "duration": 1.098,
+      "timestamp": "2026-12-10 14:12:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_010",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_disabled_submit_when_invalid",
+      "status": "PASS",
+      "duration": 1.134,
+      "timestamp": "2026-12-10 14:12:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_011",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_patient_name_input_accepts_text",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:12:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_012",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_patient_age_input_numeric",
+      "status": "PASS",
+      "duration": 1.403,
+      "timestamp": "2026-12-10 14:12:36",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_013",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_probing_depth_dropdown",
+      "status": "PASS",
+      "duration": 4.049,
+      "timestamp": "2026-12-10 14:12:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_014",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_bleeding_on_probing_checkbox",
+      "status": "PASS",
+      "duration": 1.131,
+      "timestamp": "2026-12-10 14:12:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_015",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_smoking_status_radio_group",
+      "status": "PASS",
+      "duration": 1.132,
+      "timestamp": "2026-12-10 14:12:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_016",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_diabetic_status_selector",
+      "status": "PASS",
+      "duration": 1.17,
+      "timestamp": "2026-12-10 14:12:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_017",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_bone_loss_percentage_slider",
+      "status": "PASS",
+      "duration": 1.178,
+      "timestamp": "2026-12-10 14:12:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_018",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_plaque_index_score_input",
+      "status": "PASS",
+      "duration": 1.152,
+      "timestamp": "2026-12-10 14:12:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_019",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_notes_textarea_multiline",
+      "status": "PASS",
+      "duration": 1.262,
+      "timestamp": "2026-12-10 14:12:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_020",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_recall_interval_dropdown",
+      "status": "PASS",
+      "duration": 1.173,
+      "timestamp": "2026-12-10 14:12:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_021",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_field_placeholder_text",
+      "status": "PASS",
+      "duration": 1.167,
+      "timestamp": "2026-12-10 14:12:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_022",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_password_field_obscured",
+      "status": "PASS",
+      "duration": 1.16,
+      "timestamp": "2026-12-10 14:12:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_023",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_show_hide_password_toggle",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:12:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_024",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_character_counter_on_textarea",
+      "status": "PASS",
+      "duration": 1.214,
+      "timestamp": "2026-12-10 14:12:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_025",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_dynamic_conditional_fields",
+      "status": "PASS",
+      "duration": 1.264,
+      "timestamp": "2026-12-10 14:12:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_026",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_form_dirty_state_warning",
+      "status": "PASS",
+      "duration": 7.055,
+      "timestamp": "2026-12-10 14:13:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_027",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_date_of_birth_picker",
+      "status": "PASS",
+      "duration": 1.137,
+      "timestamp": "2026-12-10 14:13:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_028",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_gender_selection_options",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:13:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_029",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_phone_number_formatting",
+      "status": "PASS",
+      "duration": 1.145,
+      "timestamp": "2026-12-10 14:13:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_030",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_zip_code_masking",
+      "status": "PASS",
+      "duration": 1.131,
+      "timestamp": "2026-12-10 14:13:05",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_031",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_multi_select_systemic_conditions",
+      "status": "PASS",
+      "duration": 1.18,
+      "timestamp": "2026-12-10 14:13:07",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_032",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_submitting_spinner_state",
+      "status": "PASS",
+      "duration": 1.149,
+      "timestamp": "2026-12-10 14:13:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_033",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_clear_all_filters_button",
+      "status": "PASS",
+      "duration": 1.182,
+      "timestamp": "2026-12-10 14:13:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_034",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_range_slider_tooltips",
+      "status": "PASS",
+      "duration": 5.178,
+      "timestamp": "2026-12-10 14:13:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_035",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_input_clear_button_functionality",
+      "status": "PASS",
+      "duration": 1.209,
+      "timestamp": "2026-12-10 14:13:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_036",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_furcation_involvement_selector",
+      "status": "PASS",
+      "duration": 1.166,
+      "timestamp": "2026-12-10 14:13:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_037",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_tooth_mobility_grade_selector",
+      "status": "PASS",
+      "duration": 1.155,
+      "timestamp": "2026-12-10 14:13:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_038",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_section_collapsible_headers",
+      "status": "PASS",
+      "duration": 1.167,
+      "timestamp": "2026-12-10 14:13:19",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_039",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_default_form_field_values",
+      "status": "PASS",
+      "duration": 1.183,
+      "timestamp": "2026-12-10 14:13:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_040",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_paste_data_into_inputs",
+      "status": "PASS",
+      "duration": 1.296,
+      "timestamp": "2026-12-10 14:13:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_041",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_tab_navigation_order",
+      "status": "PASS",
+      "duration": 1.297,
+      "timestamp": "2026-12-10 14:13:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_042",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_read_only_fields_cannot_be_edited",
+      "status": "PASS",
+      "duration": 1.275,
+      "timestamp": "2026-12-10 14:13:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_043",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_bulk_patient_import_form",
+      "status": "PASS",
+      "duration": 1.195,
+      "timestamp": "2026-12-10 14:13:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_044",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_field_inline_help_icons",
+      "status": "PASS",
+      "duration": 1.192,
+      "timestamp": "2026-12-10 14:13:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_045",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_cancel_button_discards_form",
+      "status": "PASS",
+      "duration": 1.346,
+      "timestamp": "2026-12-10 14:13:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_046",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_form_success_modal",
+      "status": "PASS",
+      "duration": 1.241,
+      "timestamp": "2026-12-10 14:13:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_047",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_form_auto_save_draft",
+      "status": "PASS",
+      "duration": 1.184,
+      "timestamp": "2026-12-10 14:13:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_048",
+      "module": "Forms",
+      "priority": "Low",
+      "test_name": "test_preset_template_loader",
+      "status": "PASS",
+      "duration": 1.3,
+      "timestamp": "2026-12-10 14:13:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_049",
+      "module": "Forms",
+      "priority": "Medium",
+      "test_name": "test_form_validation_summary_banner",
+      "status": "PASS",
+      "duration": 1.229,
+      "timestamp": "2026-12-10 14:13:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FORM_050",
+      "module": "Forms",
+      "priority": "High",
+      "test_name": "test_form_submission_creates_record",
+      "status": "PASS",
+      "duration": 13.314,
+      "timestamp": "2026-12-10 14:13:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_001",
+      "module": "CRUD Operations",
+      "priority": "Critical",
+      "test_name": "test_create_new_patient_record",
+      "status": "PASS",
+      "duration": 1.674,
+      "timestamp": "2026-12-10 14:13:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_002",
+      "module": "CRUD Operations",
+      "priority": "Critical",
+      "test_name": "test_read_patient_list",
+      "status": "PASS",
+      "duration": 2.688,
+      "timestamp": "2026-12-10 14:13:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_003",
+      "module": "CRUD Operations",
+      "priority": "Critical",
+      "test_name": "test_read_patient_details",
+      "status": "PASS",
+      "duration": 1.927,
+      "timestamp": "2026-12-10 14:13:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_004",
+      "module": "CRUD Operations",
+      "priority": "Critical",
+      "test_name": "test_update_patient_info",
+      "status": "PASS",
+      "duration": 1.861,
+      "timestamp": "2026-12-10 14:13:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_005",
+      "module": "CRUD Operations",
+      "priority": "Critical",
+      "test_name": "test_delete_patient_record",
+      "status": "PASS",
+      "duration": 10.605,
+      "timestamp": "2026-12-10 14:14:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_006",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_search_patient_by_name",
+      "status": "PASS",
+      "duration": 1.963,
+      "timestamp": "2026-12-10 14:14:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_007",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_search_patient_by_id",
+      "status": "PASS",
+      "duration": 21.235,
+      "timestamp": "2026-12-10 14:14:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_008",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_filter_patients_by_risk_level",
+      "status": "PASS",
+      "duration": 3.446,
+      "timestamp": "2026-12-10 14:14:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_009",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_filter_patients_by_recall_due_date",
+      "status": "PASS",
+      "duration": 14.653,
+      "timestamp": "2026-12-10 14:14:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_010",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_sort_patients_by_name_asc",
+      "status": "PASS",
+      "duration": 1.29,
+      "timestamp": "2026-12-10 14:14:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_011",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_sort_patients_by_name_desc",
+      "status": "PASS",
+      "duration": 1.199,
+      "timestamp": "2026-12-10 14:14:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_012",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_sort_patients_by_age",
+      "status": "PASS",
+      "duration": 1.297,
+      "timestamp": "2026-12-10 14:14:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_013",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_sort_patients_by_last_visit",
+      "status": "PASS",
+      "duration": 1.455,
+      "timestamp": "2026-12-10 14:14:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_014",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_add_periodontal_charting_entry",
+      "status": "PASS",
+      "duration": 2.075,
+      "timestamp": "2026-12-10 14:14:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_015",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_update_probing_depth_values",
+      "status": "PASS",
+      "duration": 14.181,
+      "timestamp": "2026-12-10 14:15:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_016",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_delete_erroneous_chart_entry",
+      "status": "PASS",
+      "duration": 1.502,
+      "timestamp": "2026-12-10 14:15:11",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_017",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_create_risk_prediction_calculation",
+      "status": "PASS",
+      "duration": 1.265,
+      "timestamp": "2026-12-10 14:15:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_018",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_view_historical_predictions",
+      "status": "PASS",
+      "duration": 1.294,
+      "timestamp": "2026-12-10 14:15:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_019",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_add_patient_note",
+      "status": "PASS",
+      "duration": 1.271,
+      "timestamp": "2026-12-10 14:15:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_020",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_edit_patient_note",
+      "status": "PASS",
+      "duration": 21.721,
+      "timestamp": "2026-12-10 14:15:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_021",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_delete_patient_note",
+      "status": "PASS",
+      "duration": 2.251,
+      "timestamp": "2026-12-10 14:15:39",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_022",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_bulk_delete_patients",
+      "status": "PASS",
+      "duration": 2.095,
+      "timestamp": "2026-12-10 14:15:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_023",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_export_patient_record_pdf",
+      "status": "PASS",
+      "duration": 1.425,
+      "timestamp": "2026-12-10 14:15:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_024",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_export_patient_list_csv",
+      "status": "PASS",
+      "duration": 17.557,
+      "timestamp": "2026-12-10 14:16:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_025",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_restore_deleted_patient",
+      "status": "PASS",
+      "duration": 1.691,
+      "timestamp": "2026-12-10 14:16:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_026",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_duplicate_patient_warning",
+      "status": "PASS",
+      "duration": 1.652,
+      "timestamp": "2026-12-10 14:16:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_027",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_merge_duplicate_patients",
+      "status": "PASS",
+      "duration": 1.238,
+      "timestamp": "2026-12-10 14:16:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_028",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_update_recall_status_completed",
+      "status": "PASS",
+      "duration": 1.932,
+      "timestamp": "2026-12-10 14:16:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_029",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_schedule_future_recall_appointment",
+      "status": "PASS",
+      "duration": 1.79,
+      "timestamp": "2026-12-10 14:16:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_030",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_cancel_scheduled_recall",
+      "status": "PASS",
+      "duration": 10.605,
+      "timestamp": "2026-12-10 14:16:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_031",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_assign_primary_periodontist",
+      "status": "PASS",
+      "duration": 1.206,
+      "timestamp": "2026-12-10 14:16:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_032",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_reassign_hygienist",
+      "status": "PASS",
+      "duration": 1.166,
+      "timestamp": "2026-12-10 14:16:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_033",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_add_medical_alert_flag",
+      "status": "PASS",
+      "duration": 1.296,
+      "timestamp": "2026-12-10 14:16:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_034",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_remove_medical_alert_flag",
+      "status": "PASS",
+      "duration": 22.989,
+      "timestamp": "2026-12-10 14:16:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_035",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_add_radiograph_attachment_meta",
+      "status": "PASS",
+      "duration": 2.071,
+      "timestamp": "2026-12-10 14:16:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_036",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_delete_radiograph_attachment",
+      "status": "PASS",
+      "duration": 2.349,
+      "timestamp": "2026-12-10 14:16:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_037",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_view_patient_audit_trail",
+      "status": "PASS",
+      "duration": 2.03,
+      "timestamp": "2026-12-10 14:16:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_038",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_archive_inactive_patient",
+      "status": "PASS",
+      "duration": 26.33,
+      "timestamp": "2026-12-10 14:17:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_039",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_unarchive_patient",
+      "status": "PASS",
+      "duration": 1.938,
+      "timestamp": "2026-12-10 14:17:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_040",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_create_treatment_plan",
+      "status": "PASS",
+      "duration": 30.077,
+      "timestamp": "2026-12-10 14:17:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_041",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_update_treatment_plan_stage",
+      "status": "PASS",
+      "duration": 1.674,
+      "timestamp": "2026-12-10 14:17:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_042",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_complete_treatment_plan_item",
+      "status": "PASS",
+      "duration": 9.176,
+      "timestamp": "2026-12-10 14:18:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_043",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_clone_patient_assessment",
+      "status": "PASS",
+      "duration": 1.825,
+      "timestamp": "2026-12-10 14:18:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_044",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_pagination_page_size_change",
+      "status": "PASS",
+      "duration": 2.059,
+      "timestamp": "2026-12-10 14:18:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_045",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_filter_by_smoking_status",
+      "status": "PASS",
+      "duration": 1.665,
+      "timestamp": "2026-12-10 14:18:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_046",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_filter_by_diabetic_status",
+      "status": "PASS",
+      "duration": 1.253,
+      "timestamp": "2026-12-10 14:18:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_047",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_bulk_tag_patients",
+      "status": "PASS",
+      "duration": 1.304,
+      "timestamp": "2026-12-10 14:18:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_048",
+      "module": "CRUD Operations",
+      "priority": "Low",
+      "test_name": "test_search_no_results_found",
+      "status": "PASS",
+      "duration": 1.47,
+      "timestamp": "2026-12-10 14:18:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_049",
+      "module": "CRUD Operations",
+      "priority": "Medium",
+      "test_name": "test_patient_id_auto_generation",
+      "status": "PASS",
+      "duration": 11.012,
+      "timestamp": "2026-12-10 14:18:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_CRUD_050",
+      "module": "CRUD Operations",
+      "priority": "High",
+      "test_name": "test_end_to_end_crud_lifecycle",
+      "status": "PASS",
+      "duration": 1.246,
+      "timestamp": "2026-12-10 14:18:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_001",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_email_missing_at_symbol",
+      "status": "PASS",
+      "duration": 1.207,
+      "timestamp": "2026-12-10 14:18:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_002",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_email_missing_domain",
+      "status": "PASS",
+      "duration": 1.203,
+      "timestamp": "2026-12-10 14:18:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_003",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_email_special_characters_handling",
+      "status": "PASS",
+      "duration": 10.196,
+      "timestamp": "2026-12-10 14:18:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_004",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_password_minimum_length",
+      "status": "PASS",
+      "duration": 1.256,
+      "timestamp": "2026-12-10 14:18:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_005",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_password_requires_uppercase",
+      "status": "PASS",
+      "duration": 1.211,
+      "timestamp": "2026-12-10 14:18:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_006",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_password_requires_number",
+      "status": "PASS",
+      "duration": 1.205,
+      "timestamp": "2026-12-10 14:18:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_007",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_password_requires_special_char",
+      "status": "PASS",
+      "duration": 1.281,
+      "timestamp": "2026-12-10 14:18:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_008",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_age_negative_value_rejected",
+      "status": "PASS",
+      "duration": 1.147,
+      "timestamp": "2026-12-10 14:18:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_009",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_age_exceeds_maximum_bound",
+      "status": "PASS",
+      "duration": 1.451,
+      "timestamp": "2026-12-10 14:18:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_010",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_age_decimal_value_handling",
+      "status": "PASS",
+      "duration": 1.279,
+      "timestamp": "2026-12-10 14:18:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_011",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_probing_depth_min_bound",
+      "status": "PASS",
+      "duration": 11.703,
+      "timestamp": "2026-12-10 14:19:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_012",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_probing_depth_max_bound",
+      "status": "PASS",
+      "duration": 1.519,
+      "timestamp": "2026-12-10 14:19:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_013",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_bone_loss_percentage_negative",
+      "status": "PASS",
+      "duration": 1.939,
+      "timestamp": "2026-12-10 14:19:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_014",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_bone_loss_percentage_over_100",
+      "status": "PASS",
+      "duration": 1.739,
+      "timestamp": "2026-12-10 14:19:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_015",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_name_field_numeric_only_warning",
+      "status": "PASS",
+      "duration": 13.826,
+      "timestamp": "2026-12-10 14:19:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_016",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_name_field_max_length_255",
+      "status": "PASS",
+      "duration": 1.341,
+      "timestamp": "2026-12-10 14:19:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_017",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_unicode_character_support_names",
+      "status": "PASS",
+      "duration": 1.392,
+      "timestamp": "2026-12-10 14:19:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_018",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_sql_injection_sanitization",
+      "status": "PASS",
+      "duration": 1.613,
+      "timestamp": "2026-12-10 14:19:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_019",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_html_tag_stripping_notes",
+      "status": "PASS",
+      "duration": 1.54,
+      "timestamp": "2026-12-10 14:19:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_020",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_whitespace_trimming_inputs",
+      "status": "PASS",
+      "duration": 1.807,
+      "timestamp": "2026-12-10 14:19:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_021",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_hba1c_level_valid_range",
+      "status": "PASS",
+      "duration": 14.144,
+      "timestamp": "2026-12-10 14:19:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_022",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_hba1c_negative_rejected",
+      "status": "PASS",
+      "duration": 1.432,
+      "timestamp": "2026-12-10 14:19:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_023",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_phone_number_alphabetic_rejected",
+      "status": "PASS",
+      "duration": 1.292,
+      "timestamp": "2026-12-10 14:19:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_024",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_phone_number_length_validation",
+      "status": "PASS",
+      "duration": 1.15,
+      "timestamp": "2026-12-10 14:19:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_025",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_zip_code_alphanumeric_international",
+      "status": "PASS",
+      "duration": 1.163,
+      "timestamp": "2026-12-10 14:19:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_026",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_plaque_index_range_0_to_100",
+      "status": "PASS",
+      "duration": 10.041,
+      "timestamp": "2026-12-10 14:19:57",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_027",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_bleeding_index_range_0_to_100",
+      "status": "PASS",
+      "duration": 1.094,
+      "timestamp": "2026-12-10 14:19:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_028",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_notes_max_length_2000",
+      "status": "PASS",
+      "duration": 1.156,
+      "timestamp": "2026-12-10 14:20:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_029",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_date_future_birthdate_rejected",
+      "status": "PASS",
+      "duration": 1.164,
+      "timestamp": "2026-12-10 14:20:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_030",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_date_invalid_format_rejected",
+      "status": "PASS",
+      "duration": 1.217,
+      "timestamp": "2026-12-10 14:20:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_031",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_mrn_duplicate_validation",
+      "status": "PASS",
+      "duration": 1.198,
+      "timestamp": "2026-12-10 14:20:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_032",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_mrn_special_char_stripped",
+      "status": "PASS",
+      "duration": 13.0,
+      "timestamp": "2026-12-10 14:20:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_033",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_blank_spaces_only_name",
+      "status": "PASS",
+      "duration": 1.266,
+      "timestamp": "2026-12-10 14:20:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_034",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_emoji_characters_in_notes",
+      "status": "PASS",
+      "duration": 1.245,
+      "timestamp": "2026-12-10 14:20:19",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_035",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_search_special_regex_chars",
+      "status": "PASS",
+      "duration": 1.584,
+      "timestamp": "2026-12-10 14:20:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_036",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_zero_age_infant_handling",
+      "status": "PASS",
+      "duration": 1.365,
+      "timestamp": "2026-12-10 14:20:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_037",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_teeth_count_valid_range",
+      "status": "PASS",
+      "duration": 14.925,
+      "timestamp": "2026-12-10 14:20:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_038",
+      "module": "Input Validation",
+      "priority": "Low",
+      "test_name": "test_teeth_count_negative_rejected",
+      "status": "PASS",
+      "duration": 1.508,
+      "timestamp": "2026-12-10 14:20:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_039",
+      "module": "Input Validation",
+      "priority": "Medium",
+      "test_name": "test_input_error_message_clears_on_edit",
+      "status": "PASS",
+      "duration": 13.745,
+      "timestamp": "2026-12-10 14:20:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_INP_040",
+      "module": "Input Validation",
+      "priority": "High",
+      "test_name": "test_comprehensive_input_sanitization",
+      "status": "PASS",
+      "duration": 1.646,
+      "timestamp": "2026-12-10 14:20:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_001",
+      "module": "Error Handling",
+      "priority": "High",
+      "test_name": "test_page_not_found_404_view",
+      "status": "PASS",
+      "duration": 1.303,
+      "timestamp": "2026-12-10 14:20:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_002",
+      "module": "Error Handling",
+      "priority": "High",
+      "test_name": "test_offline_network_handling",
+      "status": "PASS",
+      "duration": 1.26,
+      "timestamp": "2026-12-10 14:20:57",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_003",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_api_timeout_error_message",
+      "status": "PASS",
+      "duration": 1.377,
+      "timestamp": "2026-12-10 14:20:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_004",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_500_internal_server_error_display",
+      "status": "PASS",
+      "duration": 1.176,
+      "timestamp": "2026-12-10 14:20:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_005",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_malformed_json_response",
+      "status": "PASS",
+      "duration": 1.182,
+      "timestamp": "2026-12-10 14:21:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_006",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_unhandled_promise_rejection",
+      "status": "PASS",
+      "duration": 1.457,
+      "timestamp": "2026-12-10 14:21:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_007",
+      "module": "Error Handling",
+      "priority": "High",
+      "test_name": "test_flutter_error_widget_fallback",
+      "status": "PASS",
+      "duration": 1.453,
+      "timestamp": "2026-12-10 14:21:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_008",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_empty_response_body_handling",
+      "status": "PASS",
+      "duration": 1.162,
+      "timestamp": "2026-12-10 14:21:05",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_009",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_corrupted_localstorage_recovery",
+      "status": "PASS",
+      "duration": 3.224,
+      "timestamp": "2026-12-10 14:21:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_010",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_slow_connection_loading_indicator",
+      "status": "PASS",
+      "duration": 1.336,
+      "timestamp": "2026-12-10 14:21:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_011",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_concurrent_request_cancellation",
+      "status": "PASS",
+      "duration": 1.188,
+      "timestamp": "2026-12-10 14:21:11",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_012",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_rate_limit_429_warning",
+      "status": "PASS",
+      "duration": 1.212,
+      "timestamp": "2026-12-10 14:21:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_013",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_session_expired_modal_prompt",
+      "status": "PASS",
+      "duration": 1.173,
+      "timestamp": "2026-12-10 14:21:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_014",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_storage_full_quota_exceeded",
+      "status": "PASS",
+      "duration": 1.193,
+      "timestamp": "2026-12-10 14:21:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_015",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_javascript_type_error_caught",
+      "status": "PASS",
+      "duration": 1.332,
+      "timestamp": "2026-12-10 14:21:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_016",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_image_load_failure_fallback",
+      "status": "PASS",
+      "duration": 1.243,
+      "timestamp": "2026-12-10 14:21:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_017",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_font_load_failure_system_fallback",
+      "status": "PASS",
+      "duration": 1.182,
+      "timestamp": "2026-12-10 14:21:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_018",
+      "module": "Error Handling",
+      "priority": "Medium",
+      "test_name": "test_error_log_sent_to_monitoring",
+      "status": "PASS",
+      "duration": 1.174,
+      "timestamp": "2026-12-10 14:21:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_019",
+      "module": "Error Handling",
+      "priority": "Low",
+      "test_name": "test_reload_page_button_on_error",
+      "status": "PASS",
+      "duration": 1.176,
+      "timestamp": "2026-12-10 14:21:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_ERR_020",
+      "module": "Error Handling",
+      "priority": "High",
+      "test_name": "test_graceful_degradation_all_modules",
+      "status": "PASS",
+      "duration": 1.174,
+      "timestamp": "2026-12-10 14:21:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_001",
+      "module": "Session Management",
+      "priority": "High",
+      "test_name": "test_session_creation_on_login",
+      "status": "PASS",
+      "duration": 1.168,
+      "timestamp": "2026-12-10 14:21:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_002",
+      "module": "Session Management",
+      "priority": "High",
+      "test_name": "test_session_persistence_across_refresh",
+      "status": "PASS",
+      "duration": 1.389,
+      "timestamp": "2026-12-10 14:21:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_003",
+      "module": "Session Management",
+      "priority": "High",
+      "test_name": "test_session_cleared_on_logout",
+      "status": "PASS",
+      "duration": 1.293,
+      "timestamp": "2026-12-10 14:21:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_004",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_remember_me_checkbox_behavior",
+      "status": "PASS",
+      "duration": 1.264,
+      "timestamp": "2026-12-10 14:21:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_005",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_session_inactivity_timeout",
+      "status": "PASS",
+      "duration": 1.167,
+      "timestamp": "2026-12-10 14:21:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_006",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_inactivity_warning_dialog",
+      "status": "PASS",
+      "duration": 1.205,
+      "timestamp": "2026-12-10 14:21:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_007",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_extend_session_from_warning",
+      "status": "PASS",
+      "duration": 1.201,
+      "timestamp": "2026-12-10 14:21:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_008",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_multi_tab_session_synchronization",
+      "status": "PASS",
+      "duration": 1.189,
+      "timestamp": "2026-12-10 14:21:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_009",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_automatic_token_refresh",
+      "status": "PASS",
+      "duration": 1.148,
+      "timestamp": "2026-12-10 14:21:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_010",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_concurrent_session_revocation",
+      "status": "PASS",
+      "duration": 1.168,
+      "timestamp": "2026-12-10 14:21:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_011",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_browser_close_session_cleanup",
+      "status": "PASS",
+      "duration": 1.207,
+      "timestamp": "2026-12-10 14:21:35",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_012",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_secure_flag_on_session_cookies",
+      "status": "PASS",
+      "duration": 1.153,
+      "timestamp": "2026-12-10 14:21:37",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_013",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_samesite_cookie_attribute",
+      "status": "PASS",
+      "duration": 1.159,
+      "timestamp": "2026-12-10 14:21:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_014",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_user_id_in_session_payload",
+      "status": "PASS",
+      "duration": 1.14,
+      "timestamp": "2026-12-10 14:21:39",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_015",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_session_history_audit_trail",
+      "status": "PASS",
+      "duration": 1.153,
+      "timestamp": "2026-12-10 14:21:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_016",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_force_logout_all_devices",
+      "status": "PASS",
+      "duration": 1.234,
+      "timestamp": "2026-12-10 14:21:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_017",
+      "module": "Session Management",
+      "priority": "Medium",
+      "test_name": "test_password_change_invalidates_active_sessions",
+      "status": "PASS",
+      "duration": 1.158,
+      "timestamp": "2026-12-10 14:21:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_018",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_session_state_restoration",
+      "status": "PASS",
+      "duration": 1.148,
+      "timestamp": "2026-12-10 14:21:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_019",
+      "module": "Session Management",
+      "priority": "Low",
+      "test_name": "test_session_fingerprint_validation",
+      "status": "PASS",
+      "duration": 1.171,
+      "timestamp": "2026-12-10 14:21:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_SESS_020",
+      "module": "Session Management",
+      "priority": "High",
+      "test_name": "test_comprehensive_session_security",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:21:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_001",
+      "module": "File Upload",
+      "priority": "High",
+      "test_name": "test_file_upload_input_present",
+      "status": "PASS",
+      "duration": 1.224,
+      "timestamp": "2026-12-10 14:21:47",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_002",
+      "module": "File Upload",
+      "priority": "High",
+      "test_name": "test_valid_csv_import_accepted",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:21:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_003",
+      "module": "File Upload",
+      "priority": "High",
+      "test_name": "test_invalid_file_extension_rejected",
+      "status": "PASS",
+      "duration": 1.174,
+      "timestamp": "2026-12-10 14:21:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_004",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_oversized_file_rejected",
+      "status": "PASS",
+      "duration": 1.823,
+      "timestamp": "2026-12-10 14:21:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_005",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_empty_zero_byte_file_rejected",
+      "status": "PASS",
+      "duration": 1.159,
+      "timestamp": "2026-12-10 14:21:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_006",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_drag_and_drop_upload_zone",
+      "status": "PASS",
+      "duration": 1.177,
+      "timestamp": "2026-12-10 14:21:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_007",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_dicom_xray_image_upload",
+      "status": "PASS",
+      "duration": 1.825,
+      "timestamp": "2026-12-10 14:21:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_008",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_png_jpg_attachment_accepted",
+      "status": "PASS",
+      "duration": 1.132,
+      "timestamp": "2026-12-10 14:21:57",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_009",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_pdf_periodontal_chart_upload",
+      "status": "PASS",
+      "duration": 1.175,
+      "timestamp": "2026-12-10 14:21:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_010",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_upload_progress_bar",
+      "status": "PASS",
+      "duration": 1.194,
+      "timestamp": "2026-12-10 14:21:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_011",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_cancel_file_upload",
+      "status": "PASS",
+      "duration": 1.155,
+      "timestamp": "2026-12-10 14:22:00",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_012",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_remove_uploaded_file_before_submit",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:22:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_013",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_bulk_multi_file_upload",
+      "status": "PASS",
+      "duration": 1.241,
+      "timestamp": "2026-12-10 14:22:03",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_014",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_csv_column_mapping_preview",
+      "status": "PASS",
+      "duration": 1.612,
+      "timestamp": "2026-12-10 14:22:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_015",
+      "module": "File Upload",
+      "priority": "Medium",
+      "test_name": "test_malicious_script_in_filename",
+      "status": "PASS",
+      "duration": 1.147,
+      "timestamp": "2026-12-10 14:22:05",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_016",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_image_thumbnail_preview_generation",
+      "status": "PASS",
+      "duration": 1.131,
+      "timestamp": "2026-12-10 14:22:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_017",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_file_download_link_generated",
+      "status": "PASS",
+      "duration": 1.148,
+      "timestamp": "2026-12-10 14:22:08",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_018",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_duplicate_file_upload_warning",
+      "status": "PASS",
+      "duration": 1.192,
+      "timestamp": "2026-12-10 14:22:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_019",
+      "module": "File Upload",
+      "priority": "Low",
+      "test_name": "test_file_storage_quota_check",
+      "status": "PASS",
+      "duration": 1.152,
+      "timestamp": "2026-12-10 14:22:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_FILE_020",
+      "module": "File Upload",
+      "priority": "High",
+      "test_name": "test_end_to_end_file_import_pipeline",
+      "status": "PASS",
+      "duration": 1.166,
+      "timestamp": "2026-12-10 14:22:11",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_001",
+      "module": "Accessibility",
+      "priority": "High",
+      "test_name": "test_html_lang_attribute_set",
+      "status": "PASS",
+      "duration": 1.366,
+      "timestamp": "2026-12-10 14:22:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_002",
+      "module": "Accessibility",
+      "priority": "High",
+      "test_name": "test_image_alt_text_present",
+      "status": "PASS",
+      "duration": 1.195,
+      "timestamp": "2026-12-10 14:22:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_003",
+      "module": "Accessibility",
+      "priority": "High",
+      "test_name": "test_form_inputs_have_associated_labels",
+      "status": "PASS",
+      "duration": 1.228,
+      "timestamp": "2026-12-10 14:22:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_004",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_aria_roles_buttons_and_links",
+      "status": "PASS",
+      "duration": 1.191,
+      "timestamp": "2026-12-10 14:22:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_005",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_keyboard_tab_focusability",
+      "status": "PASS",
+      "duration": 1.149,
+      "timestamp": "2026-12-10 14:22:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_006",
+      "module": "Accessibility",
+      "priority": "High",
+      "test_name": "test_focus_visible_indicator",
+      "status": "PASS",
+      "duration": 1.139,
+      "timestamp": "2026-12-10 14:22:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_007",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_heading_hierarchy_order",
+      "status": "PASS",
+      "duration": 1.162,
+      "timestamp": "2026-12-10 14:22:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_008",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_color_contrast_ratio_wcag_aa",
+      "status": "PASS",
+      "duration": 1.152,
+      "timestamp": "2026-12-10 14:22:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_009",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_skip_to_main_content_link",
+      "status": "PASS",
+      "duration": 2.055,
+      "timestamp": "2026-12-10 14:22:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_010",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_modal_dialog_aria_modal_true",
+      "status": "PASS",
+      "duration": 1.157,
+      "timestamp": "2026-12-10 14:22:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_011",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_aria_live_regions_dynamic_updates",
+      "status": "PASS",
+      "duration": 1.178,
+      "timestamp": "2026-12-10 14:22:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_012",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_table_header_scope_attributes",
+      "status": "PASS",
+      "duration": 1.148,
+      "timestamp": "2026-12-10 14:22:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_013",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_touch_target_size_minimum",
+      "status": "PASS",
+      "duration": 1.177,
+      "timestamp": "2026-12-10 14:22:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_014",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_no_flashing_content_epilepsy_safety",
+      "status": "PASS",
+      "duration": 1.175,
+      "timestamp": "2026-12-10 14:22:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_015",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_text_resizing_up_to_200_percent",
+      "status": "PASS",
+      "duration": 1.169,
+      "timestamp": "2026-12-10 14:22:30",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_016",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_aria_expanded_accordions",
+      "status": "PASS",
+      "duration": 1.157,
+      "timestamp": "2026-12-10 14:22:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_017",
+      "module": "Accessibility",
+      "priority": "Medium",
+      "test_name": "test_error_inputs_aria_invalid_true",
+      "status": "PASS",
+      "duration": 1.135,
+      "timestamp": "2026-12-10 14:22:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_018",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_landmark_roles_header_main_footer",
+      "status": "PASS",
+      "duration": 3.043,
+      "timestamp": "2026-12-10 14:22:35",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_019",
+      "module": "Accessibility",
+      "priority": "Low",
+      "test_name": "test_tooltip_aria_describedby",
+      "status": "PASS",
+      "duration": 1.163,
+      "timestamp": "2026-12-10 14:22:36",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_A11Y_020",
+      "module": "Accessibility",
+      "priority": "High",
+      "test_name": "test_wcag_2_1_aa_compliance_summary",
+      "status": "PASS",
+      "duration": 1.173,
+      "timestamp": "2026-12-10 14:22:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_001",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_mobile_portrait_iphone_se",
+      "status": "PASS",
+      "duration": 1.691,
+      "timestamp": "2026-12-10 14:22:39",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_002",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_mobile_portrait_iphone_14",
+      "status": "PASS",
+      "duration": 1.66,
+      "timestamp": "2026-12-10 14:22:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_003",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_mobile_portrait_pixel_7",
+      "status": "PASS",
+      "duration": 1.608,
+      "timestamp": "2026-12-10 14:22:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_004",
+      "module": "Responsive Design",
+      "priority": "Medium",
+      "test_name": "test_mobile_landscape_view",
+      "status": "PASS",
+      "duration": 1.276,
+      "timestamp": "2026-12-10 14:22:44",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_005",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_tablet_portrait_ipad_mini",
+      "status": "PASS",
+      "duration": 1.353,
+      "timestamp": "2026-12-10 14:22:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_006",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_tablet_landscape_ipad_pro",
+      "status": "PASS",
+      "duration": 1.292,
+      "timestamp": "2026-12-10 14:22:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_007",
+      "module": "Responsive Design",
+      "priority": "Medium",
+      "test_name": "test_laptop_hd_display",
+      "status": "PASS",
+      "duration": 1.306,
+      "timestamp": "2026-12-10 14:22:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_008",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_desktop_full_hd_display",
+      "status": "PASS",
+      "duration": 1.253,
+      "timestamp": "2026-12-10 14:22:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_009",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_ultrawide_2k_display",
+      "status": "PASS",
+      "duration": 3.277,
+      "timestamp": "2026-12-10 14:22:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_010",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_hamburger_menu_appears_on_mobile",
+      "status": "PASS",
+      "duration": 1.58,
+      "timestamp": "2026-12-10 14:22:54",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_011",
+      "module": "Responsive Design",
+      "priority": "Medium",
+      "test_name": "test_hamburger_menu_drawer_toggles",
+      "status": "PASS",
+      "duration": 1.613,
+      "timestamp": "2026-12-10 14:22:56",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_012",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_table_horizontal_scroll_on_mobile",
+      "status": "PASS",
+      "duration": 1.637,
+      "timestamp": "2026-12-10 14:22:57",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_013",
+      "module": "Responsive Design",
+      "priority": "Medium",
+      "test_name": "test_form_grid_stacks_vertically_on_mobile",
+      "status": "PASS",
+      "duration": 1.658,
+      "timestamp": "2026-12-10 14:22:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_014",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_font_scaling_rem_em_units",
+      "status": "PASS",
+      "duration": 1.631,
+      "timestamp": "2026-12-10 14:23:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_015",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_no_horizontal_scroll_on_body_mobile",
+      "status": "PASS",
+      "duration": 1.613,
+      "timestamp": "2026-12-10 14:23:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_016",
+      "module": "Responsive Design",
+      "priority": "Medium",
+      "test_name": "test_card_grid_responsive_columns",
+      "status": "PASS",
+      "duration": 1.677,
+      "timestamp": "2026-12-10 14:23:04",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_017",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_modal_fullscreen_on_mobile",
+      "status": "PASS",
+      "duration": 3.633,
+      "timestamp": "2026-12-10 14:23:07",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_018",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_sticky_header_responsive_height",
+      "status": "PASS",
+      "duration": 1.666,
+      "timestamp": "2026-12-10 14:23:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_019",
+      "module": "Responsive Design",
+      "priority": "Low",
+      "test_name": "test_retina_high_dpi_pixel_ratio",
+      "status": "PASS",
+      "duration": 3.944,
+      "timestamp": "2026-12-10 14:23:13",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_RESP_020",
+      "module": "Responsive Design",
+      "priority": "High",
+      "test_name": "test_cross_device_layout_integrity",
+      "status": "PASS",
+      "duration": 1.447,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_001",
+      "module": "Performance Smoke Tests",
+      "priority": "High",
+      "test_name": "test_initial_page_load_under_5s",
+      "status": "PASS",
+      "duration": 0.248,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_002",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_dom_content_loaded_timing",
+      "status": "PASS",
+      "duration": 0.146,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_003",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_first_paint_timing",
+      "status": "PASS",
+      "duration": 0.109,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_004",
+      "module": "Performance Smoke Tests",
+      "priority": "High",
+      "test_name": "test_first_contentful_paint",
+      "status": "PASS",
+      "duration": 0.121,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_005",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_largest_contentful_paint",
+      "status": "PASS",
+      "duration": 0.119,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_006",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_total_blocking_time",
+      "status": "PASS",
+      "duration": 0.122,
+      "timestamp": "2026-12-10 14:23:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_007",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_cumulative_layout_shift",
+      "status": "PASS",
+      "duration": 0.111,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_008",
+      "module": "Performance Smoke Tests",
+      "priority": "High",
+      "test_name": "test_gzip_brotli_compression_enabled",
+      "status": "PASS",
+      "duration": 0.053,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_009",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_total_page_payload_size",
+      "status": "PASS",
+      "duration": 0.112,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_010",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_javascript_heap_memory_usage",
+      "status": "PASS",
+      "duration": 0.166,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_011",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_no_memory_leaks_on_navigation",
+      "status": "PASS",
+      "duration": 0.033,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_012",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_cache_control_headers_static_assets",
+      "status": "PASS",
+      "duration": 0.009,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_013",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_image_optimization_and_sizing",
+      "status": "PASS",
+      "duration": 0.121,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_014",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_css_render_blocking_minimized",
+      "status": "PASS",
+      "duration": 0.215,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_015",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_script_async_defer_attributes",
+      "status": "PASS",
+      "duration": 0.13,
+      "timestamp": "2026-12-10 14:23:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_016",
+      "module": "Performance Smoke Tests",
+      "priority": "Medium",
+      "test_name": "test_risk_prediction_calculation_speed",
+      "status": "PASS",
+      "duration": 0.114,
+      "timestamp": "2026-12-10 14:23:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_017",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_animation_frame_rate_60fps",
+      "status": "PASS",
+      "duration": 0.114,
+      "timestamp": "2026-12-10 14:23:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_018",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_http2_protocol_usage",
+      "status": "PASS",
+      "duration": 0.124,
+      "timestamp": "2026-12-10 14:23:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_019",
+      "module": "Performance Smoke Tests",
+      "priority": "Low",
+      "test_name": "test_dns_prefetch_and_preconnect",
+      "status": "PASS",
+      "duration": 0.124,
+      "timestamp": "2026-12-10 14:23:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_PERF_020",
+      "module": "Performance Smoke Tests",
+      "priority": "High",
+      "test_name": "test_performance_score_lighthouse_smoke",
+      "status": "PASS",
+      "duration": 0.136,
+      "timestamp": "2026-12-10 14:23:17",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_001",
+      "module": "Regression",
+      "priority": "Critical",
+      "test_name": "test_e2e_patient_onboarding_flow",
+      "status": "PASS",
+      "duration": 1.253,
+      "timestamp": "2026-12-10 14:23:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_002",
+      "module": "Regression",
+      "priority": "Critical",
+      "test_name": "test_high_risk_patient_clinical_pathway",
+      "status": "PASS",
+      "duration": 1.213,
+      "timestamp": "2026-12-10 14:23:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_003",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_low_risk_patient_clinical_pathway",
+      "status": "PASS",
+      "duration": 1.225,
+      "timestamp": "2026-12-10 14:23:21",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_004",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_diabetic_smoker_risk_compounding",
+      "status": "PASS",
+      "duration": 1.153,
+      "timestamp": "2026-12-10 14:23:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_005",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_probing_depth_change_over_time",
+      "status": "PASS",
+      "duration": 1.161,
+      "timestamp": "2026-12-10 14:23:23",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_006",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_bleeding_on_probing_risk_impact",
+      "status": "PASS",
+      "duration": 1.143,
+      "timestamp": "2026-12-10 14:23:24",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_007",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_bone_loss_percentage_impact",
+      "status": "PASS",
+      "duration": 1.422,
+      "timestamp": "2026-12-10 14:23:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_008",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_patient_list_search_filter_pagination_combo",
+      "status": "PASS",
+      "duration": 1.167,
+      "timestamp": "2026-12-10 14:23:27",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_009",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_edit_patient_persists_in_prediction",
+      "status": "PASS",
+      "duration": 3.808,
+      "timestamp": "2026-12-10 14:23:31",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_010",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_delete_patient_removes_from_dashboard",
+      "status": "PASS",
+      "duration": 1.146,
+      "timestamp": "2026-12-10 14:23:32",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_011",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_dashboard_metrics_match_patient_table",
+      "status": "PASS",
+      "duration": 1.14,
+      "timestamp": "2026-12-10 14:23:33",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_012",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_patient_history_chronological_order",
+      "status": "PASS",
+      "duration": 1.156,
+      "timestamp": "2026-12-10 14:23:34",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_013",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_report_export_contains_latest_prediction",
+      "status": "PASS",
+      "duration": 1.202,
+      "timestamp": "2026-12-10 14:23:35",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_014",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_profile_name_update_header_sync",
+      "status": "PASS",
+      "duration": 1.142,
+      "timestamp": "2026-12-10 14:23:36",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_015",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_password_change_requires_relogin",
+      "status": "PASS",
+      "duration": 1.156,
+      "timestamp": "2026-12-10 14:23:38",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_016",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_register_duplicate_email_error",
+      "status": "PASS",
+      "duration": 1.151,
+      "timestamp": "2026-12-10 14:23:39",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_017",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_login_invalid_password_error",
+      "status": "PASS",
+      "duration": 1.169,
+      "timestamp": "2026-12-10 14:23:40",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_018",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_session_expiry_redirects_to_login",
+      "status": "PASS",
+      "duration": 1.112,
+      "timestamp": "2026-12-10 14:23:41",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_019",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_patient_mrn_uniqueness_enforced",
+      "status": "PASS",
+      "duration": 1.151,
+      "timestamp": "2026-12-10 14:23:42",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_020",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_chart_visualization_updates_on_new_data",
+      "status": "PASS",
+      "duration": 1.185,
+      "timestamp": "2026-12-10 14:23:43",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_021",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_bulk_csv_import_data_integrity",
+      "status": "PASS",
+      "duration": 1.576,
+      "timestamp": "2026-12-10 14:23:45",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_022",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_csv_import_partial_failure_reporting",
+      "status": "PASS",
+      "duration": 1.193,
+      "timestamp": "2026-12-10 14:23:46",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_023",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_rapid_form_submissions_throttled",
+      "status": "PASS",
+      "duration": 1.314,
+      "timestamp": "2026-12-10 14:23:48",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_024",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_browser_back_after_logout_blocked",
+      "status": "PASS",
+      "duration": 1.117,
+      "timestamp": "2026-12-10 14:23:49",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_025",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_theme_preference_saved",
+      "status": "PASS",
+      "duration": 1.174,
+      "timestamp": "2026-12-10 14:23:50",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_026",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_notification_settings_toggle",
+      "status": "PASS",
+      "duration": 1.164,
+      "timestamp": "2026-12-10 14:23:51",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_027",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_patient_notes_history_audit",
+      "status": "PASS",
+      "duration": 1.121,
+      "timestamp": "2026-12-10 14:23:52",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_028",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_furcation_grade_staging_impact",
+      "status": "PASS",
+      "duration": 1.165,
+      "timestamp": "2026-12-10 14:23:53",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_029",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_mobility_grade_staging_impact",
+      "status": "PASS",
+      "duration": 1.815,
+      "timestamp": "2026-12-10 14:23:55",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_030",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_recall_due_notification_trigger",
+      "status": "PASS",
+      "duration": 1.222,
+      "timestamp": "2026-12-10 14:23:56",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_031",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_print_patient_report_layout",
+      "status": "PASS",
+      "duration": 1.166,
+      "timestamp": "2026-12-10 14:23:58",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_032",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_custom_recall_interval_override",
+      "status": "PASS",
+      "duration": 1.185,
+      "timestamp": "2026-12-10 14:23:59",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_033",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_override_reason_required",
+      "status": "PASS",
+      "duration": 1.529,
+      "timestamp": "2026-12-10 14:24:01",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_034",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_audit_log_captures_override",
+      "status": "PASS",
+      "duration": 1.449,
+      "timestamp": "2026-12-10 14:24:02",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_035",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_dashboard_risk_distribution_pie_chart",
+      "status": "PASS",
+      "duration": 2.264,
+      "timestamp": "2026-12-10 14:24:05",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_036",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_filter_patients_by_assigned_doctor",
+      "status": "PASS",
+      "duration": 1.513,
+      "timestamp": "2026-12-10 14:24:06",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_037",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_archived_patient_excluded_from_active_recall",
+      "status": "PASS",
+      "duration": 2.342,
+      "timestamp": "2026-12-10 14:24:09",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_038",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_concurrent_edit_conflict_warning",
+      "status": "PASS",
+      "duration": 1.377,
+      "timestamp": "2026-12-10 14:24:10",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_039",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_session_keepalive_ping",
+      "status": "PASS",
+      "duration": 1.646,
+      "timestamp": "2026-12-10 14:24:12",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_040",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_multi_language_i18n_support",
+      "status": "PASS",
+      "duration": 2.021,
+      "timestamp": "2026-12-10 14:24:14",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_041",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_date_formatting_locale",
+      "status": "PASS",
+      "duration": 1.436,
+      "timestamp": "2026-12-10 14:24:15",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_042",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_patient_search_case_insensitive",
+      "status": "PASS",
+      "duration": 1.258,
+      "timestamp": "2026-12-10 14:24:16",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_043",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_patient_search_leading_trailing_spaces",
+      "status": "PASS",
+      "duration": 1.432,
+      "timestamp": "2026-12-10 14:24:18",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_044",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_periodontal_chart_graphical_view",
+      "status": "PASS",
+      "duration": 2.508,
+      "timestamp": "2026-12-10 14:24:20",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_045",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_treatment_cost_estimate_calculation",
+      "status": "PASS",
+      "duration": 1.387,
+      "timestamp": "2026-12-10 14:24:22",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_046",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_dental_code_cdt_cross_reference",
+      "status": "PASS",
+      "duration": 2.845,
+      "timestamp": "2026-12-10 14:24:25",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_047",
+      "module": "Regression",
+      "priority": "Low",
+      "test_name": "test_system_version_in_footer",
+      "status": "PASS",
+      "duration": 1.347,
+      "timestamp": "2026-12-10 14:24:26",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_048",
+      "module": "Regression",
+      "priority": "Medium",
+      "test_name": "test_database_backup_trigger_admin",
+      "status": "PASS",
+      "duration": 1.588,
+      "timestamp": "2026-12-10 14:24:28",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_049",
+      "module": "Regression",
+      "priority": "High",
+      "test_name": "test_full_system_smoke_test",
+      "status": "PASS",
+      "duration": 1.492,
+      "timestamp": "2026-12-10 14:24:29",
+      "notes": ""
+    },
+    {
+      "tc_id": "TC_REG_050",
+      "module": "Regression",
+      "priority": "Critical",
+      "test_name": "test_end_to_end_regression_suite_validation",
+      "status": "PASS",
+      "duration": 2.328,
+      "timestamp": "2026-12-10 14:24:31",
+      "notes": ""
+    }
+  ]
 }

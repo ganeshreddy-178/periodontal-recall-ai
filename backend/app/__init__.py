@@ -37,6 +37,7 @@ def create_app(config_name: str = None) -> Flask:
     from .api.health        import health_bp
     from .api.admin         import admin_bp
     from .api.forgot_password import forgot_bp
+    from .api.patient_portal  import portal_bp
 
     app.register_blueprint(auth_bp,      url_prefix="/api/auth")
     app.register_blueprint(patients_bp,  url_prefix="/api/patients")
@@ -46,6 +47,7 @@ def create_app(config_name: str = None) -> Flask:
     app.register_blueprint(health_bp,    url_prefix="/api/health")
     app.register_blueprint(admin_bp,     url_prefix="/api/admin")
     app.register_blueprint(forgot_bp,    url_prefix="/api/auth")
+    app.register_blueprint(portal_bp,    url_prefix="/api/portal")
 
     # ----- Upload folder -----
     upload_dir = os.path.join(app.root_path, "..", app.config["UPLOAD_FOLDER"])

@@ -255,7 +255,40 @@ class ApiService {
     return jsonDecode(res.body) as Map<String, dynamic>;
   }
 
-  // ------------------------------------------------------------------ Forgot Password
+  // ------------------------------------------------------------------ Patient Portal
+  static Future<Map<String, dynamic>> getPortalMe() async {
+    final res = await http.get(
+      Uri.parse(ApiConstants.baseUrl + ApiConstants.portalMe),
+      headers: await _headers(),
+    ).timeout(_timeout);
+    return jsonDecode(res.body) as Map<String, dynamic>;
+  }
+
+  static Future<Map<String, dynamic>> getPortalResults() async {
+    final res = await http.get(
+      Uri.parse(ApiConstants.baseUrl + ApiConstants.portalResults),
+      headers: await _headers(),
+    ).timeout(_timeout);
+    return jsonDecode(res.body) as Map<String, dynamic>;
+  }
+
+  static Future<Map<String, dynamic>> getPortalReminders() async {
+    final res = await http.get(
+      Uri.parse(ApiConstants.baseUrl + ApiConstants.portalReminders),
+      headers: await _headers(),
+    ).timeout(_timeout);
+    return jsonDecode(res.body) as Map<String, dynamic>;
+  }
+
+  static Future<Map<String, dynamic>> invitePatientPortal(
+      int patientId, String email) async {
+    final res = await http.post(
+      Uri.parse(ApiConstants.baseUrl + ApiConstants.patientInvite(patientId)),
+      headers: await _headers(),
+      body: jsonEncode({'email': email}),
+    ).timeout(_timeout);
+    return jsonDecode(res.body) as Map<String, dynamic>;
+  }
   static Future<Map<String, dynamic>> requestOtp(String email) async {
     final res = await http.post(
       Uri.parse(ApiConstants.baseUrl + ApiConstants.requestOtp),

@@ -10,6 +10,31 @@ from config.settings import (
 )
 
 
+def _resolve_chromedriver_path() -> str:
+    """
+    ChromeDriverManager().install() sometimes returns a wrong file
+    (e.g. THIRD_PARTY_NOTICES.chromedriver) for newer Chrome-for-Testing
+    archives. Resolve the actual chromedriver executable from the driver
+    directory it downloaded.
+    """
+    import sys
+    path = ChromeDriverManager().install()
+    if path.endswith(".exe") and os.path.isfile(path):
+        return path
+    driver_dir = os.path.dirname(path)
+    for root, _dirs, files in os.walk(driver_dir):
+        for f in files:
+            if f == "chromedriver.exe" or (f == "chromedriver" and sys.platform != "win32"):
+                return os.path.join(root, f)
+    # Fall back to searching the whole webdriver-manager cache
+    cache_root = os.path.join(os.path.expanduser("~"), ".wdm", "drivers", "chromedriver")
+    for root, _dirs, files in os.walk(cache_root):
+        for f in files:
+            if f == "chromedriver.exe" or (f == "chromedriver" and sys.platform != "win32"):
+                return os.path.join(root, f)
+    return path
+
+
 def create_driver() -> webdriver.Chrome:
     """Create and return a configured Chrome WebDriver."""
     options = Options()
@@ -29,7 +54,7 @@ def create_driver() -> webdriver.Chrome:
         "profile.default_content_setting_values.notifications": 2,
     })
 
-    service = Service(ChromeDriverManager().install())
+    service = Service(_resolve_chromedriver_path())
     driver  = webdriver.Chrome(service=service, options=options)
     driver.implicitly_wait(IMPLICIT_WAIT)
     driver.set_page_load_timeout(PAGE_LOAD_WAIT)

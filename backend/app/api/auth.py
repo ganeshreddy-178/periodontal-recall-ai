@@ -32,7 +32,7 @@ def register():
     pw_err = validate_password(password)
     if pw_err:
         return error(pw_err)
-    if role not in ("admin", "dentist", "staff"):
+    if role not in ("admin", "dentist", "staff", "patient"):
         return error("Invalid role.")
 
     if User.query.filter_by(email=email).first():

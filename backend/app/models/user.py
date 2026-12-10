@@ -11,7 +11,7 @@ class User(db.Model):
     full_name     = db.Column(db.String(120), nullable=False)
     email         = db.Column(db.String(180), nullable=False, unique=True, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
-    role          = db.Column(db.Enum("admin", "dentist", "staff"), nullable=False, default="dentist")
+    role          = db.Column(db.Enum("admin", "dentist", "staff", "patient"), nullable=False, default="dentist")
     clinic_name   = db.Column(db.String(200))
     phone         = db.Column(db.String(20))
     avatar_url    = db.Column(db.String(500))
@@ -21,7 +21,7 @@ class User(db.Model):
     updated_at    = db.Column(db.DateTime, nullable=False, default=datetime.utcnow,
                               onupdate=datetime.utcnow)
 
-    patients    = db.relationship("Patient",    back_populates="user", lazy="dynamic")
+    patients    = db.relationship("Patient",    foreign_keys="Patient.user_id", back_populates="user", lazy="dynamic")
     predictions = db.relationship("Prediction", back_populates="user", lazy="dynamic")
     audit_logs  = db.relationship("AuditLog",   back_populates="user", lazy="dynamic")
 

@@ -19,6 +19,7 @@ class AuthProvider extends ChangeNotifier {
   bool   get isAdmin   => role == 'admin';
   bool   get isStaff   => role == 'staff';
   bool   get isDentist => role == 'dentist';
+  bool   get isPatient => role == 'patient';
 
   // ------------------------------------------------------------------ Init
   Future<void> tryAutoLogin() async {

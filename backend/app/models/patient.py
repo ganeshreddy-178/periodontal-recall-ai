@@ -9,6 +9,9 @@ class Patient(db.Model):
     id                      = db.Column(db.Integer, primary_key=True, autoincrement=True)
     user_id                 = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"),
                                         nullable=False, index=True)
+    # Optional link to a patient-role User account (for patient portal login)
+    account_user_id         = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"),
+                                        nullable=True, index=True)
     first_name              = db.Column(db.String(80),  nullable=False)
     last_name               = db.Column(db.String(80),  nullable=False)
     date_of_birth           = db.Column(db.Date,        nullable=False)
@@ -26,7 +29,8 @@ class Patient(db.Model):
     created_at              = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at              = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    user        = db.relationship("User",       back_populates="patients")
+    user        = db.relationship("User", foreign_keys=[user_id],    back_populates="patients")
+    account     = db.relationship("User", foreign_keys=[account_user_id])
     predictions = db.relationship("Prediction", back_populates="patient", lazy="dynamic",
                                    cascade="all, delete-orphan")
     reminders   = db.relationship("RecallReminder", back_populates="patient", lazy="dynamic",
@@ -58,7 +62,7 @@ class Patient(db.Model):
             "previous_periodontal":    self.previous_periodontal,
             "additional_risk_factors": self.additional_risk_factors,
             "notes":                   self.notes,
-            "is_active":               self.is_active,
+            "account_user_id":         self.account_user_id,
             "created_at":              self.created_at.isoformat() if self.created_at else None,
         }
 

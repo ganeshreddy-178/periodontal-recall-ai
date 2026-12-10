@@ -159,3 +159,69 @@ def patient_history(patient_id: int):
         "patient":     patient.to_dict(),
         "predictions": [p.to_dict() for p in predictions],
     })
+
+
+@patients_bp.post("/<int:patient_id>/invite-portal")
+@jwt_required()
+def invite_patient_portal(patient_id: int):
+    """
+    Dentist invites a patient to create a portal account.
+    Creates a User with role='patient', links it to the Patient record,
+    and returns the credentials so the dentist can share them.
+    """
+    uid     = int(get_jwt_identity())
+    patient = Patient.query.filter_by(id=patient_id, user_id=uid, is_active=True).first()
+    if not patient:
+        return error("Patient not found.", 404)
+
+    if patient.account_user_id:
+        # Already has an account — return existing email
+        existing = db.session.get(User, patient.account_user_id)
+        if existing:
+            return success(
+                {"email": existing.email, "already_exists": True},
+                "Patient portal account already exists."
+            )
+
+    data  = request.get_json(silent=True) or {}
+    email = (data.get("email") or patient.email or "").strip().lower()
+    if not email:
+        return error("Provide an email address for the patient portal account.")
+
+    # Check email not already in use
+    if User.query.filter_by(email=email).first():
+        return error("This email is already registered.", 409)
+
+    # Generate a temporary password  e.g.  Dental@<patient_id>2024
+    import secrets, string as _string
+    temp_pw = "Dental@" + ''.join(secrets.choice(_string.digits) for _ in range(6))
+
+    portal_user = User(
+        full_name = f"{patient.first_name} {patient.last_name}",
+        email     = email,
+        role      = "patient",
+        is_active = True,
+    )
+    portal_user.set_password(temp_pw)
+    db.session.add(portal_user)
+    db.session.flush()  # get id
+
+    patient.account_user_id = portal_user.id
+    db.session.commit()
+    log_action(uid, "patient.portal_invite", "patients", patient_id)
+
+    # Send credentials email to patient
+    from ..utils.portal_mailer import send_portal_invite
+    email_ok, email_msg = send_portal_invite(
+        to_email     = email,
+        patient_name = patient.first_name,
+        temp_password= temp_pw,
+    )
+
+    return success({
+        "email":        email,
+        "password":     temp_pw,
+        "email_sent":   email_ok,
+        "message":      "Share these credentials with the patient. They can change their password after logging in.",
+        "already_exists": False,
+    }, "Portal account created." + (" Credentials emailed to patient." if email_ok else " Note: email could not be sent."), 201)

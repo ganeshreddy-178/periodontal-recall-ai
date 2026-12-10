@@ -4,6 +4,7 @@ import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 import 'login_screen.dart';
 import 'home_screen.dart';
+import 'patient_portal_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -44,8 +45,11 @@ class _SplashScreenState extends State<SplashScreen>
     await auth.tryAutoLogin();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
-      pageBuilder: (_, __, ___) =>
-          auth.loggedIn ? const HomeScreen() : const LoginScreen(),
+      pageBuilder: (_, __, ___) {
+        if (!auth.loggedIn) return const LoginScreen();
+        if (auth.isPatient) return const PatientPortalScreen();
+        return const HomeScreen();
+      },
       transitionsBuilder: (_, anim, __, child) =>
           FadeTransition(opacity: anim, child: child),
       transitionDuration: const Duration(milliseconds: 500),

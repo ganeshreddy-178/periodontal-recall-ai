@@ -6,6 +6,7 @@ import '../utils/helpers.dart';
 import 'home_screen.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
+import 'patient_portal_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -57,8 +58,12 @@ class _LoginScreenState extends State<LoginScreen>
     final ok   = await auth.login(_emailCtrl.text.trim(), _pwCtrl.text);
     if (!mounted) return;
     if (ok) {
+      final auth2 = context.read<AuthProvider>();
       Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomeScreen()));
+          MaterialPageRoute(
+              builder: (_) => auth2.isPatient
+                  ? const PatientPortalScreen()
+                  : const HomeScreen()));
     } else {
       showSnack(context, auth.error ?? 'Login failed.', error: true);
     }

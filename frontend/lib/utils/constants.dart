@@ -6,7 +6,7 @@ class ApiConstants {
     if (kIsWeb) {
       return 'http://localhost:5000/api';       // Chrome / Web
     } else {
-      return 'http://10.207.164.188:5000/api';   // Android phone (same WiFi)
+      return 'http://10.50.116.188:5000/api';   // Android phone (same WiFi)
     }
   }
 
@@ -35,6 +35,12 @@ class ApiConstants {
   static const String requestOtp    = '/auth/request-otp';
   static const String verifyOtp     = '/auth/verify-otp';
   static const String resetPassword = '/auth/reset-password';
+
+  // Patient portal
+  static const String portalMe        = '/portal/me';
+  static const String portalResults   = '/portal/results';
+  static const String portalReminders = '/portal/reminders';
+  static String patientInvite(int id) => '/patients/$id/invite-portal';
 }
 
 class StorageKeys {
