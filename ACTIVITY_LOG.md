@@ -4,6 +4,7 @@
 
 | Timestamp (IST) | Action | Details |
 |-----------------|--------|---------|
+| 2026-12-10 13:23:45 | Patient Added | John Doe — male, age 41 |
 | 2026-12-10 13:22:25 | New User Registered | Role: dentist | Email: testuser@pdd.dev |
 | 2026-12-10 13:20:45 | Patient Added | Jane Doe — female, age 41 |
 | 2026-12-10 13:20:44 | Patient Added | Jane Doe — female, age 41 |
