@@ -1,0 +1,7 @@
+# Periodontal Recall AI — Live Activity Log
+
+> This file updates automatically when the app is used.
+
+| Timestamp (IST) | Action | Details |
+|-----------------|--------|---------|
+| 2026-12-10 13:20:38 | New User Registered | Role: dentist | Email: alice@test.com |
