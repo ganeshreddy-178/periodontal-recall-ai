@@ -4,6 +4,7 @@
 
 | Timestamp (IST) | Action | Details |
 |-----------------|--------|---------|
+| 2026-12-10 13:20:43 | Patient Added | Jane Doe — female, age 41 |
 | 2026-12-10 13:20:42 | Patient Added | Jane Doe — female, age 41 |
 | 2026-12-10 13:20:41 | New User Registered | Role: dentist | Email: test@clinic.com |
 | 2026-12-10 13:20:39 | New User Registered | Role: dentist | Email: carol@test.com |
