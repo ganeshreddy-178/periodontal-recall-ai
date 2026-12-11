@@ -98,11 +98,14 @@ def publish():
 
     summary_file = os.environ.get("GITHUB_STEP_SUMMARY", "")
     if summary_file:
-        with open(summary_file, "a") as f: f.write(md)
+        with open(summary_file, "a", encoding="utf-8") as f:
+            f.write(md)
         print("✅ GitHub Actions summary published")
-    else:
-        summary_path = os.path.join(REPORTS_DIR, "summary.md")
-        with open(summary_path, "w") as f: f.write(md)
-        print(f"✅ Summary saved: {summary_path}")
+    
+    # Always save locally too
+    summary_path = os.path.join(REPORTS_DIR, "summary.md")
+    with open(summary_path, "w", encoding="utf-8") as f:
+        f.write(md)
+    print(f"✅ Summary saved: {summary_path}")
 
 if __name__ == "__main__": publish()

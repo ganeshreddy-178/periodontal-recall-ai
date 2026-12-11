@@ -9,9 +9,9 @@ BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 JSON_PATH   = os.path.join(REPORTS_DIR, "execution-results.json")
 
-PASS_BG="#E8F5E9"; FAIL_BG="#FFEBEE"; SKIP_BG="#FFF9C4"
-PASS_FG="00C853"; FAIL_FG="D50000"; SKIP_FG="FF6F00"
-HEADER_BG="1A237E"; HEADER_FG="FFFFFF"; ACC_BG="00BCD4"
+PASS_BG="FFE8F5E9"; FAIL_BG="FFFFEBEE"; SKIP_BG="FFFFF9C4"
+PASS_FG="FF00C853"; FAIL_FG="FFD50000"; SKIP_FG="FFFF6F00"
+HEADER_BG="FF1A237E"; HEADER_FG="FFFFFFFF"; ACC_BG="FF00BCD4"
 
 def _b(): t=Side(style="thin",color="CCCCCC"); return Border(left=t,right=t,top=t,bottom=t)
 def _h(c,bg=HEADER_BG,fg=HEADER_FG,sz=10):

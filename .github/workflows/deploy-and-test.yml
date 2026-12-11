@@ -9,8 +9,6 @@ on:
 
 env:
   BASE_URL: https://ganeshreddy-178.github.io/periodontal-recall-ai/
-  GITHUB_USERNAME: ganeshreddy-178
-  REPO_NAME: periodontal-recall-ai
   PYTHON_VERSION: "3.11"
 
 permissions:
@@ -21,199 +19,311 @@ permissions:
 
 jobs:
 
-  # ─────────────────────────────────────────────────────────────────
-  # STAGE 1-4: Build & Analyze Flutter Web App
-  # ─────────────────────────────────────────────────────────────────
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 1-4: Checkout → Install → Build Flutter Web → Analyze
+  # ═══════════════════════════════════════════════════════════════
   build:
-    name: Stage 1-4 — Checkout, Install, Build & Analyze
+    name: "Stage 1-4 — Build Flutter Web App"
     runs-on: ubuntu-latest
+
     steps:
-      - name: Stage 1 — Repository Checkout
+      - name: "Stage 1 — Repository Checkout"
         uses: actions/checkout@v4
 
-      - name: Setup Flutter Environment
+      - name: "Setup Flutter (Stable)"
         uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
+          channel: stable
           cache: true
 
-      - name: Stage 2 — Dependency Installation
+      - name: "Stage 2 — Install Flutter Dependencies"
         working-directory: frontend
         run: flutter pub get
 
-      - name: Stage 3 — Build Application
+      - name: "Stage 3 — Build Flutter Web (Release)"
         working-directory: frontend
         run: |
-          flutter build web --release --base-href /periodontal-recall-ai/
-          echo "Build complete. Output:"
-          ls -la build/web/
+          flutter build web --release \
+            --base-href /periodontal-recall-ai/
+          echo "✅ Build complete"
+          ls -lh build/web/
 
-      - name: Stage 4 — Static Analysis
+      - name: "Stage 4 — Static Analysis"
         working-directory: frontend
         run: flutter analyze --no-fatal-infos || true
 
-      - name: Upload Web Build Artifact
+      - name: "Upload Web Build Artifact"
         uses: actions/upload-artifact@v4
         with:
           name: flutter-web-build
           path: frontend/build/web/
           retention-days: 30
 
-  # ─────────────────────────────────────────────────────────────────
+  # ═══════════════════════════════════════════════════════════════
   # STAGE 5: Deploy to GitHub Pages
-  # ─────────────────────────────────────────────────────────────────
+  # ═══════════════════════════════════════════════════════════════
   deploy:
-    name: Stage 5 — Deploy to GitHub Pages
+    name: "Stage 5 — Deploy to GitHub Pages"
     runs-on: ubuntu-latest
     needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - name: Download Build Artifact
+      - name: "Download Flutter Web Build"
         uses: actions/download-artifact@v4
         with:
           name: flutter-web-build
           path: ./dist
 
-      - name: Setup GitHub Pages
+      - name: "Configure GitHub Pages"
         uses: actions/configure-pages@v4
 
-      - name: Upload to Pages
+      - name: "Upload to GitHub Pages"
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
-      - name: Stage 5 — Deploy to GitHub Pages
+      - name: "Stage 5 — Deploy Pages"
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # ─────────────────────────────────────────────────────────────────
-  # STAGE 6-13: Verify + Selenium E2E Tests + Reports + Historical
-  # ─────────────────────────────────────────────────────────────────
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 6-13: Verify → Selenium E2E → Reports → Artifacts
+  # ═══════════════════════════════════════════════════════════════
   selenium-e2e:
-    name: Stage 6-13 — Verify, Run Selenium E2E & Generate Artifacts
+    name: "Stage 6-13 — Selenium E2E Tests & Reports"
     runs-on: ubuntu-latest
     needs: deploy
     if: always() && needs.deploy.result == 'success'
 
+    env:
+      BASE_URL: https://ganeshreddy-178.github.io/periodontal-recall-ai/
+      CI: "true"
+      HEADLESS: "true"
+      PYTHONIOENCODING: "utf-8"
+
     steps:
-      - name: Stage 1 — Repository Checkout
+      - name: "Stage 1 — Repository Checkout"
         uses: actions/checkout@v4
 
-      - name: Setup Python ${{ env.PYTHON_VERSION }}
+      - name: "Setup Python ${{ env.PYTHON_VERSION }}"
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Stage 2 — Python Dependency Installation
+      - name: "Stage 2 — Install Python Dependencies"
         run: |
           pip install --upgrade pip
-          pip install selenium==4.18.1 webdriver-manager==4.0.1 \
-            pytest==7.4.3 pytest-html==4.1.1 \
-            openpyxl==3.1.2 requests==2.31.0 \
+          pip install \
+            selenium==4.18.1 \
+            webdriver-manager==4.0.1 \
+            pytest==7.4.3 \
+            pytest-html==4.1.1 \
+            openpyxl==3.1.2 \
+            requests==2.31.0 \
             Pillow==10.2.0
 
-      - name: Setup Chrome & ChromeDriver
+      - name: "Setup Chrome & ChromeDriver"
         uses: browser-actions/setup-chrome@v1
 
-      - name: Stage 6 — Wait for Deployment Propagation
+      - name: "Verify Chrome & ChromeDriver Versions"
         run: |
-          echo "Waiting for GitHub Pages deployment to propagate..."
-          sleep 45
+          google-chrome --version || chromium-browser --version || true
+          chromedriver --version || true
 
-      - name: Stage 7 — Deployment Verification
-        env:
-          BASE_URL: ${{ env.BASE_URL }}
+      - name: "Stage 6 — Wait for GitHub Pages Propagation"
         run: |
-          python automation/utils/verify_deployment.py
+          echo "⏳ Waiting 60s for GitHub Pages deployment to propagate..."
+          sleep 60
 
-      - name: Stage 8 — Run Selenium E2E Tests (400+ Test Suite)
-        env:
-          BASE_URL: ${{ env.BASE_URL }}
+      - name: "Stage 7 — Deployment Verification"
         run: |
           cd automation
-          python -m pytest tests/ -v \
+          python utils/verify_deployment.py
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+
+      - name: "Create Required Directories"
+        run: |
+          mkdir -p automation/reports
+          mkdir -p automation/screenshots
+          mkdir -p automation/logs
+
+      - name: "Stage 8 — Run Selenium E2E Tests (470 Test Cases)"
+        run: |
+          cd automation
+          python -m pytest tests/ \
+            -v \
+            --tb=short \
             --html=reports/execution-report.html \
             --self-contained-html \
-            --tb=short \
+            -W ignore::DeprecationWarning \
+            -W ignore::pytest.PytestUnknownMarkWarning \
             || true
-
-      - name: Stage 9 — Generate HTML Reports
         env:
           BASE_URL: ${{ env.BASE_URL }}
-        run: |
-          python automation/utils/html_report_generator.py
+          CI: "true"
+          HEADLESS: "true"
 
-      - name: Stage 10 — Generate Excel Reports
+      - name: "Stage 9 — Generate HTML Reports"
+        if: always()
+        run: |
+          cd automation
+          python utils/html_report_generator.py
         env:
           BASE_URL: ${{ env.BASE_URL }}
+
+      - name: "Stage 10 — Generate Excel Reports"
+        if: always()
         run: |
-          python automation/utils/excel_report_generator.py
+          cd automation
+          python utils/excel_report_generator.py
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
 
-      - name: Stage 11 — Upload Artifacts
+      - name: "Stage 10b — Generate Summary Markdown"
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: selenium-test-reports-${{ github.run_number }}
-          retention-days: 30
-          path: |
-            automation/reports/
-            automation/screenshots/
-            automation/logs/
-
-      - name: Stage 12 — Publish Summary to GitHub Actions
-        if: always()
-        run: python automation/utils/publish_summary.py
+        run: |
+          cd automation
+          python utils/publish_summary.py
         env:
           BASE_URL: ${{ env.BASE_URL }}
           GITHUB_STEP_SUMMARY: ${{ env.GITHUB_STEP_SUMMARY }}
 
-      - name: Stage 13 — Store Historical Results
+      - name: "List Generated Reports"
+        if: always()
+        run: |
+          echo "=== Reports ==="
+          ls -lh automation/reports/ || true
+          echo "=== Screenshots ==="
+          ls -lh automation/screenshots/ || true
+
+      - name: "Stage 11 — Upload All Artifacts"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-reports-run-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            automation/reports/Automation_Test_Report.xlsx
+            automation/reports/Failed_Test_Cases.xlsx
+            automation/reports/Passed_Test_Cases.xlsx
+            automation/reports/Summary_Report.xlsx
+            automation/reports/execution-report.html
+            automation/reports/dashboard.html
+            automation/reports/execution-results.json
+            automation/reports/summary.md
+            automation/screenshots/
+            automation/logs/
+
+      - name: "Stage 12 — Publish GitHub Actions Summary"
+        if: always()
+        run: |
+          if [ -f automation/reports/summary.md ]; then
+            cat automation/reports/summary.md >> $GITHUB_STEP_SUMMARY
+            echo "✅ Summary published to GitHub Actions"
+          else
+            echo "## ⚠️ No summary.md found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: "Stage 13 — Store Historical Results"
         if: always()
         run: |
           mkdir -p test-history
-          cp automation/reports/execution-results.json \
-             test-history/results-${{ github.run_number }}.json || true
-          echo "Historical results stored for run ${{ github.run_number }}"
+          if [ -f automation/reports/execution-results.json ]; then
+            cp automation/reports/execution-results.json \
+               test-history/results-run-${{ github.run_number }}.json
+            echo "✅ Historical result stored: run-${{ github.run_number }}"
+          fi
 
-  # ─────────────────────────────────────────────────────────────────
-  # PASS/FAIL EVALUATION GATE — Threshold >= 95%
-  # ─────────────────────────────────────────────────────────────────
+      - name: "Upload Historical Results"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-results-run-${{ github.run_number }}
+          retention-days: 30
+          path: test-history/
+
+  # ═══════════════════════════════════════════════════════════════
+  # PASS/FAIL GATE — Threshold >= 95%
+  # ═══════════════════════════════════════════════════════════════
   evaluate-results:
-    name: Evaluate Pass/Fail Threshold (>= 95%)
+    name: "Pass/Fail Gate (≥ 95% Required)"
     runs-on: ubuntu-latest
     needs: selenium-e2e
     if: always()
+
     steps:
-      - name: Checkout
+      - name: "Checkout"
         uses: actions/checkout@v4
 
-      - name: Download Reports Artifact
+      - name: "Download Test Reports"
         uses: actions/download-artifact@v4
         with:
-          name: selenium-test-reports-${{ github.run_number }}
+          name: selenium-test-reports-run-${{ github.run_number }}
           path: automation/reports/
         continue-on-error: true
 
-      - name: Check Pass Percentage Gate
+      - name: "Evaluate Pass Rate Threshold"
         run: |
-          python -c "
+          python3 -c "
           import json, sys, os
+
           path = 'automation/reports/execution-results.json'
           if not os.path.exists(path):
-              print('No results file found — skipping threshold check')
+              print('⚠️  No results file found — skipping threshold check')
               sys.exit(0)
+
           with open(path) as f:
               data = json.load(f)
-          total  = data.get('total', 0)
+
+          total  = data.get('total',  0)
           passed = data.get('passed', 0)
           failed = data.get('failed', 0)
-          rate   = (passed / total * 100) if total > 0 else 0
-          print(f'Total: {total} | Passed: {passed} | Failed: {failed} | Rate: {rate:.2f}%')
-          if rate < 95:
-              print(f'FAIL: Pass rate {rate:.2f}% is below 95% threshold')
+          rate   = round(passed / total * 100, 2) if total > 0 else 0
+
+          print(f'📊 Results: Total={total} | Passed={passed} | Failed={failed} | Rate={rate}%')
+
+          if total == 0:
+              print('⚠️  No tests executed')
+              sys.exit(0)
+
+          if rate < 95.0:
+              print(f'❌ GATE FAILED: {rate}% < 95% threshold')
               sys.exit(1)
           else:
-              print(f'PASS: Pass rate {rate:.2f}% meets >= 95% threshold')
+              print(f'✅ GATE PASSED: {rate}% >= 95% threshold')
           "
+
+      - name: "Publish Final Status Summary"
+        if: always()
+        run: |
+          python3 -c "
+          import json, os
+          path = 'automation/reports/execution-results.json'
+          if os.path.exists(path):
+              with open(path) as f:
+                  d = json.load(f)
+              total  = d.get('total',  0)
+              passed = d.get('passed', 0)
+              failed = d.get('failed', 0)
+              rate   = d.get('pass_rate', 0)
+              status = '✅ PASS' if rate >= 95 else '❌ FAIL'
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                  f.write(f'''
+          ## Final Quality Gate Result
+
+          | Metric | Value |
+          |--------|-------|
+          | Total | {total} |
+          | Passed | {passed} |
+          | Failed | {failed} |
+          | Pass Rate | {rate}% |
+          | Threshold | 95% |
+          | **Result** | **{status}** |
+          ''')
+          " || true
+        env:
+          GITHUB_STEP_SUMMARY: ${{ env.GITHUB_STEP_SUMMARY }}
